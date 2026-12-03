@@ -13,8 +13,10 @@ for release sealing and current source/data audits.
 
 ## Prepare the project
 
-Use a disposable BeeStack checkout so the archived material in the original
-checkout is preserved. Set `beestack_checkout` to its absolute path.
+Use a disposable checkout whose physical directory is named `BeeStack` and set
+`beestack_checkout` to its absolute path. The pinned renderer names
+`BeeStack_combined.pdf` from the working slot, and the output-structure check
+locates that file using the resolved checkout name.
 
 ```bash
 cd "$beestack_checkout"
