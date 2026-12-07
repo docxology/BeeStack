@@ -1,5 +1,7 @@
 # BeeStack
 
+**Publication:** BeeStack — Daniel Ari Friedman. Archived on Zenodo: [10.5281/zenodo.20420557](https://doi.org/10.5281/zenodo.20420557) · [Cite this work](CITATION.cff)
+
 <p align="center">
   <a href="https://github.com/docxology/BeeStack/actions/workflows/ci.yml"><img alt="ci.yml workflow status on main" src="https://github.com/docxology/BeeStack/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
