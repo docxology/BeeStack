@@ -9,7 +9,7 @@ The previous 3.15 CI pin attempted source builds and failed while loading HDF5
 for h5py; changing a prose recommendation or installing only CMake did not fix
 that dependency/runtime mismatch. The current pin uses compatible locked wheels.
 
-Do not change the GitVault management interpreter or host configuration to
+Do not change the shared management interpreter or host configuration to
 repair a contained project's runtime. Under inherited admission rules, use the
 qualified bounded offline test runner; acquire exact dependency artifacts in a
 separate admitted step. Missing prerequisites remain explicit, not mocked out.
