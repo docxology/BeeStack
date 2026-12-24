@@ -23,13 +23,13 @@
   "plot_data_path": "output/figures/research/research_empirical_completeness_data.json",
   "priority": "indexed",
   "quality": {
-    "height_px": 728,
+    "height_px": 729,
     "max_intensity": 255,
-    "mean_intensity": 243.7469822395709,
+    "mean_intensity": 243.7606103054214,
     "min_intensity": 0,
     "mode": "RGBA",
     "nonzero_histogram_bins": 256,
-    "std_intensity": 47.43663457318239,
+    "std_intensity": 47.40377286202481,
     "width_px": 1889
   },
   "regeneration_command": "uv run python scripts/run_research_suite.py",
@@ -41,13 +41,13 @@
   "validation_status": "nonblank image, quality sidecar, and plot data passed",
   "visual_quality": {
     "aspect_class": "wide",
-    "aspect_ratio": 2.595,
+    "aspect_ratio": 2.591,
     "figure_role": "overview",
-    "height_px": 728,
+    "height_px": 729,
     "label_density": "moderate",
     "manuscript_use": "indexed_gallery",
     "max_dimension_px": 1889,
-    "min_dimension_px": 728,
+    "min_dimension_px": 729,
     "readability_status": "gallery",
     "width_px": 1889
   }

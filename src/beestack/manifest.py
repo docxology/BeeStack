@@ -40,7 +40,8 @@ def module_coverage(cfg: BeeStackConfig) -> tuple[ModuleCoverage, ...]:
                 f"ommatidia_per_eye={cfg.body.ommatidia_per_eye}",
             ),
             ("MuJoCo MJCF backend", "fluid-force flight model", "adhesion actuators"),
-            "FlyBody BeeBody walk and WPG flight render paths with deterministic CI fallback.",
+            "Strict FlyBody walk and WPG production renders require FlyBody; "
+            "the reduced body adapter is a separate opt-in path.",
         ),
         ModuleCoverage(
             "BeeBrain",

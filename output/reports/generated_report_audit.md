@@ -5,6 +5,7 @@
 - Missing current evidence paths: `0`
 - Unsupported report claims: `0`
 - Project-root path leaks: `0`
+- Download manifest inconsistencies: `0`
 
 ## Stale Report Files
 
@@ -19,5 +20,9 @@
 - None detected.
 
 ## Project-Root Path Leaks
+
+- None detected.
+
+## Download Manifest Inconsistencies
 
 - None detected.

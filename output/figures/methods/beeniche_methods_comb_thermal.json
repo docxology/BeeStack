@@ -43,14 +43,14 @@
   "plot_data_path": "output/figures/methods/beeniche_methods_comb_thermal_data.json",
   "priority": "primary",
   "quality": {
-    "height_px": 837,
+    "height_px": 839,
     "max_intensity": 255,
-    "mean_intensity": 249.21193419352164,
+    "mean_intensity": 249.2156548036448,
     "min_intensity": 0,
     "mode": "RGBA",
     "nonzero_histogram_bins": 256,
-    "std_intensity": 31.55790919375333,
-    "width_px": 1787
+    "std_intensity": 31.46797611606221,
+    "width_px": 1783
   },
   "regeneration_command": "uv run python scripts/run_methods_analysis.py",
   "schema": "beestack.figure.v1",
@@ -64,14 +64,14 @@
   "validation_status": "nonblank image, quality sidecar, and plot data passed",
   "visual_quality": {
     "aspect_class": "balanced",
-    "aspect_ratio": 2.135,
+    "aspect_ratio": 2.125,
     "figure_role": "overview",
-    "height_px": 837,
+    "height_px": 839,
     "label_density": "moderate",
     "manuscript_use": "manuscript_primary",
-    "max_dimension_px": 1787,
-    "min_dimension_px": 837,
+    "max_dimension_px": 1783,
+    "min_dimension_px": 839,
     "readability_status": "pass",
-    "width_px": 1787
+    "width_px": 1783
   }
 }

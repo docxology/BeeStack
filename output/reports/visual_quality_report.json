@@ -21,7 +21,7 @@
       "artifact_path": "output/figures/beestack_evidence_ladder.png",
       "caption_length": 396,
       "figure_role": "overview",
-      "height_px": 1045,
+      "height_px": 1046,
       "label_density": "dense",
       "manuscript_label": "fig:beestack_evidence_ladder",
       "readability_exception": "",
@@ -34,13 +34,13 @@
       "artifact_path": "output/figures/manuscript_figure_claim_map.png",
       "caption_length": 392,
       "figure_role": "overview",
-      "height_px": 1003,
+      "height_px": 1005,
       "label_density": "dense",
       "manuscript_label": "fig:manuscript_figure_claim_map",
       "readability_exception": "",
       "readability_status": "pass",
       "split_group": "manuscript_figure_claims",
-      "width_px": 2028
+      "width_px": 2029
     },
     {
       "alt_text_length": 85,
@@ -86,7 +86,7 @@
       "artifact_path": "output/figures/beebody_beeswarm_micro_macro_calibration.png",
       "caption_length": 502,
       "figure_role": "overview",
-      "height_px": 992,
+      "height_px": 993,
       "label_density": "moderate",
       "manuscript_label": "fig:body_swarm_micro_macro",
       "readability_exception": "",
@@ -99,7 +99,7 @@
       "artifact_path": "output/figures/beebrain_beemind_anatomy_policy_map.png",
       "caption_length": 457,
       "figure_role": "overview",
-      "height_px": 1027,
+      "height_px": 1028,
       "label_density": "moderate",
       "manuscript_label": "fig:brain_mind_anatomy_policy",
       "readability_exception": "",
@@ -138,7 +138,7 @@
       "artifact_path": "output/figures/methods/methods_repo_dashboard.png",
       "caption_length": 383,
       "figure_role": "dashboard",
-      "height_px": 731,
+      "height_px": 732,
       "label_density": "dense",
       "manuscript_label": "fig:methods_dashboard",
       "readability_exception": "registered dense manuscript figure has a split companion or constrained label set",
@@ -151,7 +151,7 @@
       "artifact_path": "output/figures/methods/methods_dashboard_detail.png",
       "caption_length": 365,
       "figure_role": "detail",
-      "height_px": 993,
+      "height_px": 994,
       "label_density": "dense",
       "manuscript_label": "fig:methods_dashboard_detail",
       "readability_exception": "",
@@ -170,7 +170,7 @@
       "readability_exception": "",
       "readability_status": "pass",
       "split_group": "",
-      "width_px": 2006
+      "width_px": 2001
     },
     {
       "alt_text_length": 80,
@@ -183,7 +183,7 @@
       "readability_exception": "",
       "readability_status": "pass",
       "split_group": "",
-      "width_px": 1788
+      "width_px": 1783
     },
     {
       "alt_text_length": 64,
@@ -216,7 +216,7 @@
       "artifact_path": "output/figures/beebody_motion_power_phase.png",
       "caption_length": 376,
       "figure_role": "overview",
-      "height_px": 738,
+      "height_px": 740,
       "label_density": "compact",
       "manuscript_label": "fig:body_motion_power_phase",
       "readability_exception": "",
@@ -307,39 +307,39 @@
       "artifact_path": "output/figures/methods/beeniche_methods_comb_thermal.png",
       "caption_length": 364,
       "figure_role": "overview",
-      "height_px": 837,
+      "height_px": 839,
       "label_density": "moderate",
       "manuscript_label": "fig:niche_methods_comb_thermal",
       "readability_exception": "",
       "readability_status": "pass",
       "split_group": "",
-      "width_px": 1787
+      "width_px": 1783
     },
     {
       "alt_text_length": 63,
       "artifact_path": "output/figures/body_energy_timeseries.png",
       "caption_length": 300,
       "figure_role": "overview",
-      "height_px": 702,
+      "height_px": 704,
       "label_density": "compact",
       "manuscript_label": "fig:body_energy",
       "readability_exception": "",
       "readability_status": "pass",
       "split_group": "",
-      "width_px": 1247
+      "width_px": 1242
     },
     {
       "alt_text_length": 66,
       "artifact_path": "output/figures/comb_fraction_timeseries.png",
       "caption_length": 294,
       "figure_role": "overview",
-      "height_px": 702,
+      "height_px": 704,
       "label_density": "compact",
       "manuscript_label": "fig:comb_fraction",
       "readability_exception": "",
       "readability_status": "pass",
       "split_group": "",
-      "width_px": 1245
+      "width_px": 1243
     },
     {
       "alt_text_length": 66,
@@ -495,14 +495,14 @@
       "readability_exception": "",
       "readability_status": "pass",
       "split_group": "",
-      "width_px": 1822
+      "width_px": 1819
     },
     {
       "alt_text_length": 73,
       "artifact_path": "output/figures/research/research_fidelity_evidence_network.png",
       "caption_length": 350,
       "figure_role": "overview",
-      "height_px": 906,
+      "height_px": 907,
       "label_density": "dense",
       "manuscript_label": "fig:research_network",
       "readability_exception": "",
@@ -515,7 +515,7 @@
       "artifact_path": "output/figures/research/research_evidence_detail.png",
       "caption_length": 372,
       "figure_role": "detail",
-      "height_px": 1848,
+      "height_px": 1849,
       "label_density": "dense",
       "manuscript_label": "fig:research_evidence_detail",
       "readability_exception": "",

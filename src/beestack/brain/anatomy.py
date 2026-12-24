@@ -303,6 +303,15 @@ def summarize_anatomy(
     )
 
 
+def _strict_bool_field(row: dict[str, Any], field: str) -> bool:
+    if field not in row:
+        return False
+    value = row[field]
+    if not isinstance(value, bool):
+        raise ValueError(f"atlas download record {field} must be a JSON boolean, got {value!r}")
+    return value
+
+
 def atlas_download_records_from_dicts(
     rows: tuple[dict[str, Any], ...],
 ) -> tuple[AtlasDownloadRecord, ...]:
@@ -317,8 +326,8 @@ def atlas_download_records_from_dicts(
                 url=str(row.get("url", "")),
                 local_path=str(row.get("local_path", "")),
                 size_bytes=int(row.get("size_bytes") or 0),
-                downloaded=bool(row.get("downloaded")),
-                skipped_existing=bool(row.get("skipped_existing")),
+                downloaded=_strict_bool_field(row, "downloaded"),
+                skipped_existing=_strict_bool_field(row, "skipped_existing"),
                 sha256=str(row["sha256"]) if row.get("sha256") else None,
                 error=str(row["error"]) if row.get("error") else None,
             )

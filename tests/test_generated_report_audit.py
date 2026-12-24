@@ -249,6 +249,18 @@ def test_current_claim_metadata_must_be_complete_and_citable(
     assert not audit_generated_reports(tmp_path).passed
 
 
+def test_generated_report_audit_flags_orphan_completion_marker(tmp_path: Path) -> None:
+    source = tmp_path / "output" / "data" / "empirical_sources" / "fixture"
+    source.mkdir(parents=True)
+    (source / "missing.zip.complete.json").write_text("{}", encoding="utf-8")
+    audit = audit_generated_reports(tmp_path)
+    assert not audit.passed
+    assert any(
+        "orphan completion marker without payload" in failure
+        for failure in audit.download_manifest_inconsistencies
+    )
+
+
 @pytest.mark.parametrize(("records", "passed"), ((0, False), (1, True)))
 def test_current_empirical_claim_requires_observed_records(
     tmp_path: Path, records: int, passed: bool

@@ -46,11 +46,11 @@
   "quality": {
     "height_px": 608,
     "max_intensity": 255,
-    "mean_intensity": 175.31368215460526,
+    "mean_intensity": 175.28713907163743,
     "min_intensity": 0,
     "mode": "RGB",
     "nonzero_histogram_bins": 256,
-    "std_intensity": 72.70204913730807,
+    "std_intensity": 72.76642382009089,
     "width_px": 1440
   },
   "regeneration_command": "uv run python scripts/generate_animations.py",

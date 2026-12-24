@@ -596,7 +596,7 @@
         "fluid-force flight model",
         "adhesion actuators"
       ],
-      "fidelity_note": "FlyBody BeeBody walk and WPG flight render paths with deterministic CI fallback.",
+      "fidelity_note": "Strict FlyBody walk and WPG production renders require FlyBody; the reduced body adapter is a separate opt-in path.",
       "implemented_contracts": [
         "Observation",
         "Action",

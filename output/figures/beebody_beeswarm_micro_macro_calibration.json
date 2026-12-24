@@ -46,13 +46,13 @@
   "plot_data_path": "output/figures/beebody_beeswarm_micro_macro_calibration_data.json",
   "priority": "primary",
   "quality": {
-    "height_px": 992,
+    "height_px": 993,
     "max_intensity": 255,
-    "mean_intensity": 248.2578903428198,
+    "mean_intensity": 248.25671836057032,
     "min_intensity": 24,
     "mode": "RGBA",
     "nonzero_histogram_bins": 232,
-    "std_intensity": 30.27288905535414,
+    "std_intensity": 30.311984856699137,
     "width_px": 2072
   },
   "regeneration_command": "uv run python scripts/analysis_pipeline.py",
@@ -70,13 +70,13 @@
   "validation_status": "nonblank quality sidecar and plot data generated",
   "visual_quality": {
     "aspect_class": "balanced",
-    "aspect_ratio": 2.089,
+    "aspect_ratio": 2.087,
     "figure_role": "overview",
-    "height_px": 992,
+    "height_px": 993,
     "label_density": "moderate",
     "manuscript_use": "manuscript_primary",
     "max_dimension_px": 2072,
-    "min_dimension_px": 992,
+    "min_dimension_px": 993,
     "readability_status": "pass",
     "width_px": 2072
   }

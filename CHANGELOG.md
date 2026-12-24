@@ -113,6 +113,15 @@ All notable changes to BeeStack are documented in this file.
   remain exercised by the installed-CLI CI gate.
 - Removed obsolete manuscript filename/wording snapshots rather than re-pinning
   them. Native documentation, source, hydration and rendered-publication gates remain.
+- Citation metadata now describes BeeSwarm as dance recruitment, pheromone fields
+  and scripted MuJoCo contact scenes rather than integrated colony physics.
+- Generated BeeBody coverage no longer advertises a CI fallback; strict FlyBody
+  production renders and the separate opt-in reduced adapter are distinguished.
+- Atlas download deserialization rejects non-boolean status fields instead of
+  coercing strings such as `"false"` to `True` and corrupting provenance.
+- Removed the orphan tracked completion marker and updated the empirical catalog
+  so committed download claims resolve to verifiable local payloads; the
+  generated-report audit now flags orphan markers and unverifiable claims.
 - CI now emits non-terminating Python stack dumps and slow-test durations without
   skipping tests, lowering coverage or increasing its existing hard bound.
 - CI bounds BLAS/OpenMP/NumExpr threads to one, matching the qualified local

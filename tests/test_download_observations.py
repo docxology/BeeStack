@@ -14,7 +14,11 @@ import pytest
 
 from beestack.brain.datasets import empirical_anatomy_datasets
 from beestack.brain.empirical_parsers.anatomy_loader import load_anatomy
-from beestack.brain.empirical_status import archive_status, catalog_status
+from beestack.brain.empirical_status import (
+    archive_status,
+    catalog_status,
+    download_manifest_consistency_failures,
+)
 from beestack.security import completed_download, completion_path
 from beestack.security.path_safety import download_source_identity
 
@@ -165,3 +169,27 @@ def test_completion_receipts_do_not_certify_symbolic_payload_or_marker(tmp_path)
     marker.rename(saved)
     marker.symlink_to(saved)
     assert not completed_download(actual)
+
+
+def test_download_manifest_consistency_flags_orphans_and_unverified_claims(tmp_path) -> None:
+    source = tmp_path / "output/data/empirical_sources"
+    payload = _sealed_file(source / "fixture/files/data.csv")
+    orphan = source / "fixture/supplementary/missing.zip.complete.json"
+    orphan.parent.mkdir(parents=True)
+    orphan.write_text("{}", encoding="utf-8")
+    claim = _catalog_row(source / "fixture/files/missing.csv")
+    (source / "catalog.json").write_text(
+        json.dumps([_catalog_row(payload.relative_to(tmp_path)), claim]), encoding="utf-8"
+    )
+    failures = download_manifest_consistency_failures(source, project_root=tmp_path)
+    assert any(
+        "orphan completion marker" in failure and "missing.zip" in failure for failure in failures
+    )
+    assert any("without verifiable payload" in failure for failure in failures)
+    orphan.unlink()
+    claim["file_downloaded"] = False
+    claim["local_file"] = None
+    (source / "catalog.json").write_text(
+        json.dumps([_catalog_row(payload.relative_to(tmp_path)), claim]), encoding="utf-8"
+    )
+    assert download_manifest_consistency_failures(source, project_root=tmp_path) == ()

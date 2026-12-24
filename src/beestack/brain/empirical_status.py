@@ -151,6 +151,54 @@ def catalog_status(source_dir: Path, *, project_root: Path | None = None) -> lis
     return rows
 
 
+def download_manifest_consistency_failures(
+    source_dir: Path, *, project_root: Path | None = None
+) -> tuple[str, ...]:
+    """Report stale completion markers and unverifiable committed download claims."""
+
+    if not source_dir.exists():
+        return ()
+    failures: list[str] = []
+    for marker in sorted(source_dir.rglob("*.complete.json")):
+        payload = marker.with_name(marker.name.removesuffix(".complete.json"))
+        if not payload.is_file():
+            failures.append(
+                f"orphan completion marker without payload: {_display_path(marker, project_root)}"
+            )
+    catalog_path = source_dir / "catalog.json"
+    if catalog_path.is_file():
+        for row in json_rows(catalog_path):
+            dataset_id = str(row.get("dataset_id") or "")
+            claimed = row.get("file_downloaded")
+            if not isinstance(claimed, bool):
+                failures.append(
+                    f"catalog row has non-boolean file_downloaded: {dataset_id or 'unknown'}"
+                )
+            elif claimed:
+                verified = _verified_local_payload(
+                    source_dir,
+                    row.get("dataset_id"),
+                    row.get("local_file"),
+                    project_root,
+                    source_identity=_file_source_identity(row),
+                )
+                if verified is None:
+                    failures.append(
+                        "catalog claims file_downloaded without verifiable payload: "
+                        f"{dataset_id or 'unknown'} ({row.get('local_file')})"
+                    )
+    return tuple(failures)
+
+
+def _display_path(path: Path, project_root: Path | None) -> str:
+    if project_root is not None:
+        try:
+            return path.resolve().relative_to(project_root.resolve()).as_posix()
+        except ValueError:
+            pass
+    return path.as_posix()
+
+
 def downloaded_dataset_ids(
     archive_rows: list[dict[str, Any]],
     catalog_rows: list[dict[str, Any]],

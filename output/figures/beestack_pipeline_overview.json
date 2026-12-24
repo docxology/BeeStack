@@ -43,13 +43,13 @@
   "plot_data_path": "output/figures/beestack_pipeline_overview_data.json",
   "priority": "supporting",
   "quality": {
-    "height_px": 834,
+    "height_px": 835,
     "max_intensity": 255,
-    "mean_intensity": 248.56118045563548,
+    "mean_intensity": 248.5690886227545,
     "min_intensity": 24,
     "mode": "RGBA",
     "nonzero_histogram_bins": 232,
-    "std_intensity": 30.419300033133702,
+    "std_intensity": 30.420360821507533,
     "width_px": 2000
   },
   "regeneration_command": "uv run python scripts/analysis_pipeline.py",
@@ -64,13 +64,13 @@
   "validation_status": "nonblank quality sidecar and plot data generated",
   "visual_quality": {
     "aspect_class": "wide",
-    "aspect_ratio": 2.398,
+    "aspect_ratio": 2.395,
     "figure_role": "overview",
-    "height_px": 834,
+    "height_px": 835,
     "label_density": "moderate",
     "manuscript_use": "supporting_gallery",
     "max_dimension_px": 2000,
-    "min_dimension_px": 834,
+    "min_dimension_px": 835,
     "readability_status": "gallery",
     "width_px": 2000
   }

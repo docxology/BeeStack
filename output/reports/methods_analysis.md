@@ -14,7 +14,7 @@ Science-first per-module methods panels connecting quantitative diagnostics, val
 
 - Fidelity: `FlyBody render path plus separate reduced-scenario telemetry`
 - Methods: FlyBody task render path; reduced telemetry witness; bee morphology cue scoring; strict scene contact provenance
-- Metrics: `bee_silhouette_score=1`, `bee_visual_score=0.991`, `contact_proxy_count=3`, `energy_drop_j=0.000821`, `inertia_rescaling_score=0.82`, `max_speed_m_s=0.004`, `mean_speed_m_s=0.004`, `mean_wing_power_mw=58.3`, `morphology_score=1`, `real_flybody_body_animation_count=3`, `wingbeat_frequency_hz=230`
+- Metrics: `bee_silhouette_score=1`, `bee_visual_score=0.989`, `contact_proxy_count=3`, `energy_drop_j=0.000821`, `inertia_rescaling_score=0.82`, `max_speed_m_s=0.004`, `mean_speed_m_s=0.004`, `mean_wing_power_mw=58.3`, `morphology_score=1`, `real_flybody_body_animation_count=3`, `wingbeat_frequency_hz=230`
 - Validation fraction: `1.000`
 - Visual artifacts: `11`
 - Evidence status: output/reports/bee_visual_verification.md [generated]

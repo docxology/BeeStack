@@ -80,7 +80,7 @@
       ],
       "metrics": {
         "bee_silhouette_score": 1.0,
-        "bee_visual_score": 0.9909041341145833,
+        "bee_visual_score": 0.9888362630208333,
         "body_mass_mg": 80.0,
         "contact_proxy_count": 3.0,
         "inertia_rescaling_score": 0.82,
@@ -96,7 +96,7 @@
           "name": "bee_visual_signature",
           "passed": true,
           "threshold": ">= 0.8",
-          "value": 0.9909041341145833
+          "value": 0.9888362630208333
         },
         {
           "detail": "Configured worker wingbeat remains honeybee-like",

@@ -43,13 +43,13 @@
   "plot_data_path": "output/figures/research/research_fidelity_evidence_network_data.json",
   "priority": "primary",
   "quality": {
-    "height_px": 906,
+    "height_px": 907,
     "max_intensity": 255,
-    "mean_intensity": 244.97708186155805,
+    "mean_intensity": 244.98617899320178,
     "min_intensity": 0,
     "mode": "RGBA",
     "nonzero_histogram_bins": 256,
-    "std_intensity": 44.881921127833834,
+    "std_intensity": 45.01147925037502,
     "width_px": 1753
   },
   "regeneration_command": "uv run python scripts/run_research_suite.py",
@@ -64,13 +64,13 @@
   "validation_status": "nonblank image, quality sidecar, and plot data passed",
   "visual_quality": {
     "aspect_class": "balanced",
-    "aspect_ratio": 1.935,
+    "aspect_ratio": 1.933,
     "figure_role": "overview",
-    "height_px": 906,
+    "height_px": 907,
     "label_density": "dense",
     "manuscript_use": "manuscript_primary",
     "max_dimension_px": 1753,
-    "min_dimension_px": 906,
+    "min_dimension_px": 907,
     "readability_status": "pass",
     "split_group": "research_evidence",
     "width_px": 1753
