@@ -25,6 +25,20 @@ EXCLUDED_SIGNPOST_DIR_NAMES = frozenset(
     }
 )
 
+# Tracked hidden directories that are part of the signposted project tree. Other
+# dot-directories are local tooling state (for example .agentastic, .idea,
+# .vscode) and are not required to carry project signposts.
+SIGNPOSTED_HIDDEN_DIR_NAMES = frozenset({".benchmarks", ".github", ".mplconfig"})
+
+# Deliverables produced only by the separate, pinned Template checkout while
+# following docs/template_snapshot.md; BeeStack never creates them locally.
+_TEMPLATE_SNAPSHOT_ONLY_OUTPUTS = frozenset(
+    {
+        "output/reports/validation_report.json",
+        "output/web/index.html",
+    }
+)
+
 # Network-gated empirical aggregate artifacts that are *documented* but produced
 # only by the optional, network-dependent empirical pipeline (raw datasets are
 # "downloaded to output/data/empirical_sources and are not bundled as source" —
@@ -54,6 +68,8 @@ def _is_optional_output_reference(ref: str, project_root: Path) -> bool:
     """
 
     if ref.endswith("/") or (project_root / ref).is_dir():
+        return True
+    if ref in _TEMPLATE_SNAPSHOT_ONLY_OUTPUTS:
         return True
     parts = ref.split("/")
     if any(part.startswith("empirical") for part in parts):
@@ -253,7 +269,9 @@ def _is_excluded_signpost_dir(directory: Path, project_root: Path) -> bool:
         return False
     if directory.name in EXCLUDED_SIGNPOST_DIR_NAMES:
         return True
-    return directory.name.endswith(".egg-info")
+    if directory.name.endswith(".egg-info"):
+        return True
+    return directory.name.startswith(".") and directory.name not in SIGNPOSTED_HIDDEN_DIR_NAMES
 
 
 def signpost_readme_name(project_root: Path, directory: Path) -> str:

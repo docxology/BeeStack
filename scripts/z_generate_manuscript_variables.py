@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections.abc import Sequence
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -40,14 +41,14 @@ def hydrate_manuscript(project_root: Path, variables: dict[str, str]) -> None:
             stale.unlink()
 
 
-def main() -> None:
+def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--template-snapshot",
         action="store_true",
         help="Replay the retained manuscript variables and figure sidecars for the pinned Template",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     data_path = PROJECT_ROOT / "output" / "data" / "manuscript_variables.json"
 
     if args.template_snapshot:

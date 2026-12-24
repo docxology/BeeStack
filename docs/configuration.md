@@ -36,6 +36,14 @@ without MuJoCo substeps, while strict render/environment paths are separate.
   maximum report figure count, and stack-synthesis validation, artifact, and
   scholarship thresholds.
 
+## Waggle kinematics precedence
+
+`waggle_kinematics_from_config()` uses `visualization.waggle_dance_waggle_amplitude_m`
+and `visualization.waggle_dance_loop_radius_m` when those aliases are explicitly
+set, for any positive value including the historical `0.035`/`0.085` defaults. When
+an alias is unset (`null` or omitted), the corresponding domain value
+`waggle.lateral_amplitude_m` or `waggle.loop_radius_m` is used.
+
 ## Examples
 
 Run a faster low-resolution animation pass while keeping the scientific defaults

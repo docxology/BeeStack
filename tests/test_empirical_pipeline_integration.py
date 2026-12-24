@@ -69,6 +69,36 @@ def test_isolated_bundle_preserves_numeric_evidence_and_absent_modalities(
         assert path.with_name(f"{path.stem}_data.json").is_file()
 
 
+def test_empirical_fetch_surfaces_unsafe_and_duplicate_remote_paths(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        empirical_fetch,
+        "_open_validated_response",
+        lambda url, **_kwargs: _byte_response(b"payload\n", url),
+    )
+    rows = empirical_fetch._process_publisher_supplement_dataset(
+        {
+            "dataset_id": "publisher-collision",
+            "doi": "10.1371/example",
+            "title": "Collision fixture",
+            "supplementary_downloads": (
+                ("ok.csv", "https://mdpi-res.com/ok.csv"),
+                ("../escape.csv", "https://mdpi-res.com/escape.csv"),
+                ("ok.csv", "https://mdpi-res.com/ok-duplicate.csv"),
+            ),
+        },
+        tmp_path,
+        metadata_only=False,
+        force=True,
+    )
+    assert rows[0]["file_downloaded"] is True
+    assert "traversal" in rows[1]["file_error"]
+    assert rows[1]["local_file"] is None and not rows[1]["file_downloaded"]
+    assert "duplicate" in rows[2]["file_error"]
+    assert rows[2]["local_file"] is None and not rows[2]["file_downloaded"]
+
+
 def test_fetch_empirical_sources_metadata_only_catalogs_without_network(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,

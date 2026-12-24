@@ -99,7 +99,13 @@ def decode_waggle(
 
 
 def waggle_kinematics_from_config(cfg: BeeStackConfig) -> WaggleDanceKinematics:
-    """Resolve domain waggle kinematics while preserving visualization aliases."""
+    """Resolve domain waggle kinematics with explicit visualization overrides.
+
+    The optional ``visualization.waggle_dance_waggle_amplitude_m`` and
+    ``visualization.waggle_dance_loop_radius_m`` aliases win whenever they are
+    set, including when they equal the historical 0.035/0.085 defaults.
+    Unset aliases fall back to the domain ``waggle`` values.
+    """
 
     dance = decode_waggle(
         cfg.visualization.waggle_dance_duration_s,
@@ -109,12 +115,12 @@ def waggle_kinematics_from_config(cfg: BeeStackConfig) -> WaggleDanceKinematics:
     )
     amplitude = (
         cfg.visualization.waggle_dance_waggle_amplitude_m
-        if cfg.visualization.waggle_dance_waggle_amplitude_m != 0.035
+        if cfg.visualization.waggle_dance_waggle_amplitude_m is not None
         else cfg.waggle.lateral_amplitude_m
     )
     loop_radius = (
         cfg.visualization.waggle_dance_loop_radius_m
-        if cfg.visualization.waggle_dance_loop_radius_m != 0.085
+        if cfg.visualization.waggle_dance_loop_radius_m is not None
         else cfg.waggle.loop_radius_m
     )
     return WaggleDanceKinematics(

@@ -68,10 +68,17 @@ def test_storage_policy_does_not_authorize_other_accounts(url: str) -> None:
         validate_download_url(url)
 
 
-def test_safe_relative_path_strips_traversal() -> None:
-    assert safe_relative_path("../etc/passwd").as_posix() == "etc/passwd"
+@pytest.mark.parametrize(
+    "remote_path",
+    ["../etc/passwd", "a/../b.csv", "/absolute/file.csv", "..", ""],
+)
+def test_safe_relative_path_rejects_traversal_and_absolute(remote_path: str) -> None:
+    with pytest.raises(ValueError):
+        safe_relative_path(remote_path)
+
+
+def test_safe_relative_path_accepts_nested_path() -> None:
     assert safe_relative_path("nested/file.csv").as_posix() == "nested/file.csv"
-    assert safe_relative_path("../../").as_posix() == "payload"
 
 
 def test_assert_safe_zip_member_rejects_traversal() -> None:
