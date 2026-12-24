@@ -15,14 +15,23 @@ MAX_ZIP_UNCOMPRESSED_BYTES = 5_000_000_000
 
 
 def safe_relative_path(remote_path: str) -> Path:
-    """Normalize a remote archive path into a safe relative local path."""
+    """Normalize a remote archive path into a safe relative local path.
 
-    parts = [
-        part
-        for part in PurePosixPath(remote_path).parts
-        if part not in {"", ".", "..", "/"} and not part.startswith("/")
-    ]
-    return Path(*parts) if parts else Path("payload")
+    Raises:
+        ValueError: When the path is empty, absolute, or contains traversal.
+    """
+
+    if not remote_path or "\x00" in remote_path:
+        raise ValueError(f"unsafe remote path: {remote_path!r}")
+    normalized = PurePosixPath(remote_path)
+    if normalized.is_absolute():
+        raise ValueError(f"unsafe absolute remote path: {remote_path!r}")
+    if ".." in normalized.parts:
+        raise ValueError(f"unsafe traversal remote path: {remote_path!r}")
+    parts = tuple(part for part in normalized.parts if part not in {"", "."})
+    if not parts:
+        raise ValueError(f"unsafe empty remote path: {remote_path!r}")
+    return Path(*parts)
 
 
 class IntakePolicyError(ValueError):

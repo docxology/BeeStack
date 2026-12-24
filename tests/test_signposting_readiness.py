@@ -5,7 +5,11 @@ import sys
 from pathlib import Path
 
 from beestack.body.flybody_scene import _write_scene_readmes  # noqa: PLC2701
-from beestack.documentation_audit import audit_documentation, documentation_audit_markdown
+from beestack.documentation_audit import (
+    audit_documentation,
+    documentation_audit_markdown,
+    signposted_directories,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_ROOT = PROJECT_ROOT / "scripts"
@@ -96,6 +100,38 @@ def test_signpost_writer_excludes_caches_and_creates_context(tmp_path: Path) -> 
     second = write_signposts(tmp_path)
     assert second.readme_written == ()
     assert second.agents_written == ()
+
+
+def test_signposted_directories_ignores_local_tooling_hidden_dirs(tmp_path: Path) -> None:
+    for directory in (".agentastic", ".idea", ".vscode", ".github", "src/beestack"):
+        (tmp_path / directory).mkdir(parents=True)
+
+    relative = {
+        directory.relative_to(tmp_path).as_posix() for directory in signposted_directories(tmp_path)
+    }
+
+    assert "." in relative
+    assert ".github" in relative
+    assert "src/beestack" in relative
+    assert ".agentastic" not in relative
+    assert ".idea" not in relative
+    assert ".vscode" not in relative
+
+
+def test_documentation_audit_ignores_template_snapshot_only_outputs(tmp_path: Path) -> None:
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "output" / "manuscript").mkdir(parents=True)
+    (tmp_path / "docs" / "template_snapshot.md").write_text(
+        "Open `output/web/index.html` and `output/reports/validation_report.json`.\n"
+        "Also check `output/reports/ordinary_missing.json`.\n",
+        encoding="utf-8",
+    )
+
+    audit = audit_documentation(tmp_path)
+
+    assert "output/web/index.html" not in audit.missing_output_paths
+    assert "output/reports/validation_report.json" not in audit.missing_output_paths
+    assert "output/reports/ordinary_missing.json" in audit.missing_output_paths
 
 
 def test_documentation_audit_reports_missing_signposts_and_outputs(tmp_path: Path) -> None:

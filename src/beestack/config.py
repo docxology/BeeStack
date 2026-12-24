@@ -223,8 +223,8 @@ class VisualizationConfig:
     waggle_dance_sun_azimuth_deg: float = 120.0
     waggle_dance_quality: float = 0.8
     waggle_dance_followers: int = 10
-    waggle_dance_waggle_amplitude_m: float = 0.035
-    waggle_dance_loop_radius_m: float = 0.085
+    waggle_dance_waggle_amplitude_m: float | None = None
+    waggle_dance_loop_radius_m: float | None = None
     long_waggle_animation_frames: int = 96
     long_waggle_animation_fps: int = 12
     flybody_scene_substeps: int = 4
@@ -531,10 +531,26 @@ def validate_config(cfg: BeeStackConfig) -> None:
         raise ValueError("visualization.waggle_dance_quality must be in [0, 1]")
     if cfg.visualization.waggle_dance_followers < 0:
         raise ValueError("visualization.waggle_dance_followers must be nonnegative")
-    if cfg.visualization.waggle_dance_waggle_amplitude_m <= 0:
-        raise ValueError("visualization.waggle_dance_waggle_amplitude_m must be positive")
-    if cfg.visualization.waggle_dance_loop_radius_m <= 0:
-        raise ValueError("visualization.waggle_dance_loop_radius_m must be positive")
+    for label, value in (
+        (
+            "visualization.waggle_dance_waggle_amplitude_m",
+            cfg.visualization.waggle_dance_waggle_amplitude_m,
+        ),
+        (
+            "visualization.waggle_dance_loop_radius_m",
+            cfg.visualization.waggle_dance_loop_radius_m,
+        ),
+    ):
+        if value is None:
+            continue
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not math.isfinite(value)
+        ):
+            raise ValueError(f"{label} must be a finite number")
+        if value <= 0:
+            raise ValueError(f"{label} must be positive")
     if cfg.visualization.long_waggle_animation_frames < cfg.visualization.animation_frames:
         raise ValueError(
             "visualization.long_waggle_animation_frames must be at least animation_frames"

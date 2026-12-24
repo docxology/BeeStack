@@ -293,6 +293,21 @@ def _dryad_download_remediation(error_text: str) -> str:
     return error_text
 
 
+def _resolve_remote_download_path(
+    base: Path, remote_path: str, seen: set[Path]
+) -> tuple[Path | None, str | None]:
+    """Return a unique safe local path, or an error when the remote name is unsafe."""
+
+    try:
+        local_path = base / safe_relative_path(remote_path)
+    except ValueError as exc:
+        return None, _error_text(exc)
+    if local_path in seen:
+        return None, f"duplicate normalized remote path: {remote_path!r}"
+    seen.add(local_path)
+    return local_path, None
+
+
 def _process_publisher_supplement_dataset(
     dataset: dict[str, Any],
     output_dir: Path,
@@ -302,18 +317,26 @@ def _process_publisher_supplement_dataset(
 ) -> list[dict[str, Any]]:
     dataset_id = str(dataset["dataset_id"])
     catalog: list[dict[str, Any]] = []
+    seen_local_paths: set[Path] = set()
     for file_name, url in tuple(dataset.get("supplementary_downloads") or ()):
-        local_path = output_dir / dataset_id / "supplementary" / safe_relative_path(file_name)
+        local_path, path_error = _resolve_remote_download_path(
+            output_dir / dataset_id / "supplementary", str(file_name), seen_local_paths
+        )
         source_identity = download_source_identity(str(url), doi=dataset.get("doi"))
-        file_error: str | None = None
-        if _needs_download(
-            local_path, force=force, metadata_only=metadata_only, source_identity=source_identity
+        file_error: str | None = path_error
+        if local_path is not None and _needs_download(
+            local_path,
+            force=force,
+            metadata_only=metadata_only,
+            source_identity=source_identity,
         ):
             try:
                 download_url(str(url), local_path, doi=dataset.get("doi"))
             except (OSError, ValueError, http.client.HTTPException) as exc:
                 file_error = _error_text(exc)
-        file_downloaded = completed_download(local_path, source_identity=source_identity)
+        file_downloaded = local_path is not None and completed_download(
+            local_path, source_identity=source_identity
+        )
         catalog.append(
             {
                 "dataset_id": dataset_id,
@@ -325,9 +348,13 @@ def _process_publisher_supplement_dataset(
                 "download_url": _catalog_download_url(str(url)),
                 "local_archive": None,
                 "archive_downloaded": False,
-                "local_file": str(local_path) if file_downloaded else None,
+                "local_file": str(local_path)
+                if file_downloaded and local_path is not None
+                else None,
                 "file_downloaded": file_downloaded,
-                "file_sha256": utils.sha256_file(local_path) if file_downloaded else None,
+                "file_sha256": utils.sha256_file(local_path)
+                if file_downloaded and local_path is not None
+                else None,
                 "file_error": file_error,
                 "source_repository": "publisher",
                 "source_url": dataset.get("source_url"),
@@ -446,9 +473,12 @@ def _process_dryad_files(
     dataset_id = str(dataset["dataset_id"])
     catalog: list[dict[str, Any]] = []
     downloads: list[dict[str, Any]] = []
+    seen_local_paths: set[Path] = set()
     for file_payload in file_rows:
         remote_path = str(file_payload.get("path") or "unnamed_payload")
-        local_path = output_dir / dataset_id / "files" / safe_relative_path(remote_path)
+        local_path, path_error = _resolve_remote_download_path(
+            output_dir / dataset_id / "files", remote_path, seen_local_paths
+        )
         download_href = file_payload.get("_links", {}).get("stash:download", {}).get("href")
         download_url_text = f"{DRYAD_API_ROOT}{download_href}" if download_href else None
         advertised_size = int(file_payload.get("size") or 0)
@@ -457,9 +487,10 @@ def _process_dryad_files(
             if download_url_text
             else None
         )
-        file_error: str | None = None
+        file_error: str | None = path_error
         if (
-            not archive_downloaded
+            local_path is not None
+            and not archive_downloaded
             and download_url_text
             and _needs_download(
                 local_path,
@@ -474,10 +505,14 @@ def _process_dryad_files(
                 )
             except (OSError, ValueError, http.client.HTTPException) as exc:
                 file_error = _error_text(exc)
-        file_downloaded = source_identity is not None and completed_download(
-            local_path, source_identity=source_identity
+        file_downloaded = (
+            local_path is not None
+            and source_identity is not None
+            and completed_download(local_path, source_identity=source_identity)
         )
-        checksum = utils.sha256_file(local_path) if file_downloaded else None
+        checksum = (
+            utils.sha256_file(local_path) if file_downloaded and local_path is not None else None
+        )
         row = {
             "dataset_id": dataset_id,
             "doi": dataset["doi"],
@@ -490,7 +525,7 @@ def _process_dryad_files(
             "archive_downloaded": archive_downloaded,
             "archive_download_url": archive_download_url,
             "archive_expected_size_bytes": archive_expected_size_bytes,
-            "local_file": str(local_path) if file_downloaded else None,
+            "local_file": str(local_path) if file_downloaded and local_path is not None else None,
             "file_downloaded": file_downloaded,
             "file_sha256": checksum,
             "file_error": file_error,
@@ -544,13 +579,16 @@ def _process_figshare_dataset(
                 "parser_status": "metadata_error",
             }
         ]
+    seen_local_paths: set[Path] = set()
     for file_payload in file_rows:
         remote_name = str(file_payload.get("name") or file_payload.get("id") or "payload.csv")
-        local_path = output_dir / dataset_id / "files" / safe_relative_path(remote_name)
+        local_path, path_error = _resolve_remote_download_path(
+            output_dir / dataset_id / "files", remote_name, seen_local_paths
+        )
         download_url_text = str(file_payload.get("download_url") or "")
         advertised_size = int(file_payload.get("size") or 0)
         source_identity = None
-        file_error: str | None = None
+        file_error: str | None = path_error
         try:
             if download_url_text:
                 source_identity = download_source_identity(
@@ -558,15 +596,24 @@ def _process_figshare_dataset(
                 )
         except ValueError as exc:
             file_error = _error_text(exc)
-        if source_identity is not None and _needs_download(
-            local_path, force=force, metadata_only=metadata_only, source_identity=source_identity
+        if (
+            local_path is not None
+            and source_identity is not None
+            and _needs_download(
+                local_path,
+                force=force,
+                metadata_only=metadata_only,
+                source_identity=source_identity,
+            )
         ):
             try:
                 download_url(download_url_text, local_path, doi=article_doi, size=advertised_size)
             except (OSError, ValueError, http.client.HTTPException) as exc:
                 file_error = _error_text(exc)
-        file_downloaded = source_identity is not None and completed_download(
-            local_path, source_identity=source_identity
+        file_downloaded = (
+            local_path is not None
+            and source_identity is not None
+            and completed_download(local_path, source_identity=source_identity)
         )
         rows.append(
             {
@@ -579,9 +626,13 @@ def _process_figshare_dataset(
                 "download_url": _catalog_download_url(download_url_text),
                 "local_archive": None,
                 "archive_downloaded": False,
-                "local_file": str(local_path) if file_downloaded else None,
+                "local_file": str(local_path)
+                if file_downloaded and local_path is not None
+                else None,
                 "file_downloaded": file_downloaded,
-                "file_sha256": utils.sha256_file(local_path) if file_downloaded else None,
+                "file_sha256": utils.sha256_file(local_path)
+                if file_downloaded and local_path is not None
+                else None,
                 "file_error": file_error,
                 "source_repository": "figshare",
                 "license": license_payload.get("name") or dataset.get("license_note"),

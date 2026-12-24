@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
+from beestack.brain.waggle import waggle_kinematics_from_config
 from beestack.config import BeeStackConfig, config_from_mapping, validate_config
 from beestack.contracts import (
     action_schema,
@@ -47,8 +48,8 @@ def test_default_config_preserves_specification_parameters() -> None:
     assert cfg.visualization.swarm_collision_altitude_m == 0.05
     assert cfg.visualization.swarm_collision_min_actual_contact_pairs == 1
     assert cfg.visualization.waggle_dance_angle_deg == 35.0
-    assert cfg.visualization.waggle_dance_waggle_amplitude_m == 0.035
-    assert cfg.visualization.waggle_dance_loop_radius_m == 0.085
+    assert cfg.visualization.waggle_dance_waggle_amplitude_m is None
+    assert cfg.visualization.waggle_dance_loop_radius_m is None
     assert cfg.visualization.long_waggle_animation_frames == 96
     assert cfg.visualization.long_waggle_animation_fps == 12
     assert cfg.visualization.flybody_scene_substeps == 4
@@ -63,6 +64,28 @@ def test_default_config_preserves_specification_parameters() -> None:
     assert cfg.research.report_figure_formats == ("png",)
     assert cfg.research.interactive_outputs is True
     assert cfg.research.empirical_completeness_threshold == 0.5
+
+
+def test_waggle_visualization_aliases_override_including_default_values() -> None:
+    cfg = config_from_mapping(
+        {
+            "waggle": {"lateral_amplitude_m": 0.1, "loop_radius_m": 0.2},
+            "visualization": {
+                "waggle_dance_waggle_amplitude_m": 0.035,
+                "waggle_dance_loop_radius_m": 0.085,
+            },
+        }
+    )
+    kinematics = waggle_kinematics_from_config(cfg)
+    assert kinematics.lateral_amplitude_m == 0.035
+    assert kinematics.loop_radius_m == 0.085
+
+
+def test_waggle_kinematics_falls_back_to_domain_when_aliases_unset() -> None:
+    cfg = config_from_mapping({"waggle": {"lateral_amplitude_m": 0.1, "loop_radius_m": 0.2}})
+    kinematics = waggle_kinematics_from_config(cfg)
+    assert kinematics.lateral_amplitude_m == 0.1
+    assert kinematics.loop_radius_m == 0.2
 
 
 def test_config_from_mapping_rejects_unknown_fields() -> None:

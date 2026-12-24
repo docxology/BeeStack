@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import importlib.util
 import json
 import runpy
 import shutil
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -173,7 +175,9 @@ def test_manuscript_variables_cover_tokens() -> None:
     assert tokens <= set(variables)
 
 
-def test_real_analysis_advances_state_and_hydrates_manuscript(tmp_path: Path) -> None:
+def test_real_analysis_advances_state_and_hydrates_manuscript(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     project_root = tmp_path / "isolated_project"
     for directory in ("src", "scripts", "tests", "docs", ".github"):
         shutil.copytree(
@@ -210,7 +214,11 @@ def test_real_analysis_advances_state_and_hydrates_manuscript(tmp_path: Path) ->
         for path in protected_paths
     }
 
+    monkeypatch.setattr(sys, "argv", [str(project_root / "scripts/analysis_pipeline.py")])
     runpy.run_path(str(project_root / "scripts/analysis_pipeline.py"), run_name="__main__")
+    monkeypatch.setattr(
+        sys, "argv", [str(project_root / "scripts/z_generate_manuscript_variables.py")]
+    )
     runpy.run_path(
         str(project_root / "scripts/z_generate_manuscript_variables.py"), run_name="__main__"
     )
@@ -228,3 +236,25 @@ def test_real_analysis_advances_state_and_hydrates_manuscript(tmp_path: Path) ->
     for path, prior in protected.items():
         observed = (path.stat().st_mtime_ns, path.read_bytes()) if path.is_file() else None
         assert observed == prior, f"isolated pipeline changed checkout artifact: {path}"
+
+
+def test_hydration_script_ignores_polluted_process_argv(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    script_path = PROJECT_ROOT / "scripts" / "z_generate_manuscript_variables.py"
+    spec = importlib.util.spec_from_file_location("z_generate_manuscript_variables", script_path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    (tmp_path / "docs" / "manuscript").mkdir(parents=True)
+    (tmp_path / "docs" / "manuscript" / "00_abstract.md").write_text("Abstract\n", encoding="utf-8")
+    monkeypatch.setattr(module, "PROJECT_ROOT", tmp_path)
+    monkeypatch.setattr(
+        "beestack.pipeline.manuscript_variables_for_project", lambda _root: {"TITLE": "BeeStack"}
+    )
+    monkeypatch.setattr(sys, "argv", ["pytest", "-q", "--unexpected-flag"])
+
+    module.main([])
+
+    hydrated = tmp_path / "output" / "manuscript" / "00_abstract.md"
+    assert hydrated.read_text(encoding="utf-8") == "Abstract\n"
