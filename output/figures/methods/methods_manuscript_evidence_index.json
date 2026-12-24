@@ -45,12 +45,12 @@
   "quality": {
     "height_px": 849,
     "max_intensity": 255,
-    "mean_intensity": 214.24583493336246,
+    "mean_intensity": 214.39116660750898,
     "min_intensity": 0,
     "mode": "RGBA",
     "nonzero_histogram_bins": 255,
-    "std_intensity": 70.30515052976978,
-    "width_px": 2006
+    "std_intensity": 70.24306739820314,
+    "width_px": 2001
   },
   "regeneration_command": "uv run python scripts/run_methods_analysis.py",
   "schema": "beestack.figure.v1",
@@ -64,14 +64,14 @@
   "validation_status": "nonblank image, quality sidecar, and plot data passed",
   "visual_quality": {
     "aspect_class": "wide",
-    "aspect_ratio": 2.363,
+    "aspect_ratio": 2.357,
     "figure_role": "overview",
     "height_px": 849,
     "label_density": "dense",
     "manuscript_use": "manuscript_primary",
-    "max_dimension_px": 2006,
+    "max_dimension_px": 2001,
     "min_dimension_px": 849,
     "readability_status": "pass",
-    "width_px": 2006
+    "width_px": 2001
   }
 }

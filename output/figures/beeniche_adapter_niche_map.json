@@ -46,11 +46,11 @@
   "quality": {
     "height_px": 975,
     "max_intensity": 255,
-    "mean_intensity": 247.75609792957533,
+    "mean_intensity": 247.7558954208856,
     "min_intensity": 24,
     "mode": "RGBA",
     "nonzero_histogram_bins": 232,
-    "std_intensity": 32.31090734927747,
+    "std_intensity": 32.23859691431878,
     "width_px": 2036
   },
   "regeneration_command": "uv run python scripts/analysis_pipeline.py",

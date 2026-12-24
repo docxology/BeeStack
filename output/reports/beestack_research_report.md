@@ -17,7 +17,7 @@ Unified scorecards for FlyBody 3D Body/Swarm outputs, empirical BeeBrain evidenc
 
 - Fidelity: `FlyBody render path plus separate reduced-scenario telemetry`
 - Validation fraction: `1.000`
-- Metrics: `bee_silhouette_score=1`, `bee_visual_score=0.991`, `body_mass_mg=80`, `contact_proxy_count=3`, `inertia_rescaling_score=0.82`, `morphology_score=1`, `real_flybody_animation_count=3`, `wing_stroke_hz=230`
+- Metrics: `bee_silhouette_score=1`, `bee_visual_score=0.989`, `body_mass_mg=80`, `contact_proxy_count=3`, `inertia_rescaling_score=0.82`, `morphology_score=1`, `real_flybody_animation_count=3`, `wing_stroke_hz=230`
 - Evidence: FlyBody walking and flight GIFs with MJCF cue scoring.
 - Known gaps: Underlying articulated topology remains FlyBody fruitfly-derived until a full calibrated bee MJCF fork is maintained upstream.; Mass and inertia are represented conservatively, not yet validated against a full honeybee biomechanics dataset.
 

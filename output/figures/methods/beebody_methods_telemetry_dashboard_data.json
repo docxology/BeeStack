@@ -5,7 +5,7 @@
     {
       "metric": "bee_visual_score",
       "unit": "score",
-      "value": 0.9909041341145833
+      "value": 0.9888362630208333
     },
     {
       "metric": "bee_silhouette_score",

@@ -8,6 +8,7 @@ import runpy
 from pathlib import Path
 
 import pytest
+import yaml
 from PIL import Image
 from pypdf import PdfWriter
 
@@ -28,6 +29,15 @@ def _canonical(root: Path) -> Path:
         "@article{fixture, title={Fixture}}\n", encoding="utf-8"
     )
     return manuscript
+
+
+def test_citation_metadata_keeps_bee_swarm_claim_bounded() -> None:
+    abstract = yaml.safe_load((PROJECT_ROOT / "CITATION.cff").read_text(encoding="utf-8"))[
+        "abstract"
+    ]
+    assert "MuJoCo colony physics" not in abstract
+    assert "scripted" in abstract
+    assert "contact" in abstract
 
 
 def test_canonical_config_wins_over_obsolete_root_tree(tmp_path: Path) -> None:

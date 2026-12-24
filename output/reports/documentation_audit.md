@@ -1,12 +1,12 @@
 # BeeStack Documentation Audit
 
 - Passed: `True`
-- Documents checked: `194`
-- `uv run` commands referenced: `284`
-- Source links referenced: `18`
-- Generated-output paths referenced: `214`
+- Documents checked: `195`
+- `uv run` commands referenced: `289`
+- Source links referenced: `27`
+- Generated-output paths referenced: `216`
 - Unresolved manuscript variables: `0`
-- Signposted directories: `75`
+- Signposted directories: `74`
 - Signposting passed: `True`
 - Source audit passed: `True`
 - Figure audit passed: `True`
@@ -110,8 +110,10 @@
 - ## Registered empirical sources and acquisition blockers
 - ## Seeded numerical kernels and empirical freshness
 - ## `uv run python scripts/fetch_empirical_bee_data.py` Is Slow
+- (FlyBody-dependency stub, see Decisions). 3 new test files are 0-mock. Test
 - ([@fig:beebody_flybody_morphology]; [@fig:beebody_flybody_flight]) anchor
 - (`## Empirical analysis reports` rather than `## Reports written`).
+- (`flybody_available`/`import_module` in test_structure_flybody_visualization)
 - ({{REAL_FLYBODY_ANIMATION_COUNT}} FlyBody, {{REDUCED_ANIMATION_COUNT}}
 - **BeeBody** is FlyBody-backed for rendering with a separate reduced-scenario
 - **BeeBrain** is a reduced neural kernel with availability-gated empirical data
@@ -131,11 +133,14 @@
 - 11. Security posture is a code contract. Curated empirical fetch URLs must pass
 - 16. Declared `stack_contracts` are not executed-edge coverage. The current reduced
 - 2. **Empirical BeeBrain acquisition and analysis** covering anatomy
+- 2026-05-16T01:39:08Z — FlyBody/MuJoCo-gated probes use `[DEFERRED-VERIFY]`
 - 3D, reduced kernel, schematic), validation status (passed/passed with
 - 4. **Verified reduced kernels** for BeeMind policy scoring, BeeSwarm dance
 - 5. For empirical data, follow the registered source ID back to its
 - 6. Keep empirical and digital-twin claims evidence-gated. Missing public data
 - 7. Empirical BeeBrain analysis is network/data gated. If public payloads are
+- <img src="output/animations/beebody_flybody_flight.gif" alt="Animated FlyBody render of BeeStack's generated honeybee body plan beating its wings above a checkered floor." width="560">
+- <td align="center" width="50%"><img src="output/animations/beebrain_neural_anatomy.gif" alt="Animated BeeBrain schematic: activity spirals through the antennal lobe (170 glomeruli), the mushroom body (170,000 Kenyon cells per hemisphere) and the central complex (32 bins), connected by arrows from AL to MB to CX." width="100%"><br><sub><b>BeeBrain</b>: reduced AL → MB → CX anatomy</sub></td>
 - >=3.11,<3.13 because pinned FlyBody requires NumPy 1.26.4. Vault's management
 - @todorov2012mujoco]; a separate reduced deterministic scenario kernel produces
 - A reduced BeeBrain that substitutes synthetic values for missing calcium
@@ -174,11 +179,13 @@
 - BeeSwarm outputs reduced dance recruitment, pheromone gradients, task
 - BeeSwarm owns colony-scale reduced simulation:
 - BeeSwarm waggle recruitment diagnostics include empirical follower confidence,
+- CRITICAL empirical calcium excitatory/inhibitory labels inverted; CRITICAL
 - Calibrate the real-FlyBody BeeBody path beyond the current visual MJCF
 - Canonical source: scripts/analyze_empirical_bee_data.py and src/beestack/visualization/empirical_figures.py
 - Canonical source: scripts/fetch_empirical_bee_data.py
 - Canonical source: src/beestack/body/flybody_scene.py
 - Canonical source: src/beestack/body/flybody_scene.py and scripts/generate_animations.py
+- Committed renders from `output/animations/`. The FlyBody flight at the top replays scripted poses;
 - Configured 0.5 ms physics and 100 Hz control targets; the reduced loop does not substep MuJoCo.
 - Configured timing targets are not proof of executed cadence: the reduced loop
 - Copied FlyBody OBJ/XML assets used by the generated honeybee body plan.
@@ -201,12 +208,16 @@
 - Finite waggle bearing operands are reduced modulo one turn before combination,
 - Fixed seeds determine the reduced numerical kernels and model-owned PN→KC
 - FlyBody [@vaxenburg2025flybody] walking and wing-beat flight tasks
+- FlyBody is a git dependency (`flybody @ git+...`); FlyBody/MuJoCo-gated paths
 - FlyBody tasks, using a generated honeybee MJCF body plan.
+- FlyBody" sites and a stale graphical-abstract/identity strings, i.e. a
+- FlyBody" → "FlyBody") was found half-applied; driven to 100% consistency:
 - FlyBody-backed rendering and contact instrumentation, not a calibrated
 - FlyBody-compatible body plan while preserving every task-facing joint and
 - FlyBody-generated BeeBody MJCF scenes stepped and rendered by MuJoCo, and the
 - FlyBody/MuJoCo 3D renders; Brain, Mind, recruitment-field Swarm, and Niche
 - FlyBody/MuJoCo 3D scenes built from prefixed copies of the generated
+- FlyBody/MuJoCo `# pragma: no cover` path (unverifiable in CI), and the global
 - FlyBody/MuJoCo contact sheets and raster exports generated from animation manifests, strict-scene telemetry, and visual verification reports.
 - FlyBody/MuJoCo production scenes for waggle/collision visualization.
 - FlyBody/MuJoCo, empirical reduced, reduced validated, or diagnostic/schematic.
@@ -220,6 +231,8 @@
 - Generated or downloaded artifact area. Do not hand-edit scientific outputs; change the producing script or source helper and regenerate.
 - Generated strict FlyBody/MuJoCo scene area. Preserve contact metrics, body-plan provenance, and backend/fidelity wording; change scene logic in source helpers and regenerate through the animation scripts.
 - Historical empirical images remain under `output/figures/empirical/` for
+- ISC-112. Fetch logic → `brain/empirical_fetch.py`; animation manifest and bee
+- ISC-119: PDF/manuscript/`empirical_status` sweep → "not yet local or parseable" = 0
 - If no workbook/CSV/MAT empirical panels are local, `scripts/analyze_empirical_bee_data.py`
 - It assembles fidelity-labelled scorecards, empirical-evidence rows,
 - It does not claim connectome-level dynamics, a heavyweight spiking
@@ -232,12 +245,14 @@
 - MJCF/FlyBody/MuJoCo path with render and contact verification. They do
 - Mind, and Niche emit deterministic reduced module GIFs under
 - Missing empirical conditions remain null with counts, not zero. Complete grids
+- MuJoCo) require real files. A "pure builder" seam for FlyBody would be
 - MuJoCo/FlyBody-rendered, and supported by contact metrics.
 - Network-gated empirical JSON appears only after public payloads have been
 - Network-gated empirical analysis adds these artifacts only when the relevant
 - Network-gated empirical reports appear only when empirical panels are local:
 - Network-gated empirical reports such as `output/reports/empirical_analysis.md`
 - No default template bank is empirical: absent alignment stays null, and actual
+- Not downloading or re-deriving large external empirical archives beyond what the
 - Offline security helpers for curated empirical fetch and repository posture
 - On an offline skip or failure, retained empirical files remain historical;
 - Optional empirical figures are generated by
@@ -248,6 +263,7 @@
 - Preserve the separation between software verification, empirical validation,
 - Production animation paths use FlyBody tasks:
 - Put biological morphology changes in `morphology.py` and FlyBody-specific
+- README/ISA/scripts (ISC-97 — `grep -rni 'flybody'`=0, tokens preserved),
 - Raw empirical downloads live in `output/data/empirical_sources/` and
 - Reduced BeeNiche thermal self-tests target brood-temperature error below
 - Reduced observations carry full-bearing `heading_deg` in degrees, independently
@@ -261,6 +277,7 @@
 - Research records separate four surfaces: implementation verification, empirical
 - Retained empirical reports and figures are historical snapshots, explicitly
 - Runtime, empirical, and visualization configuration: `tests/test_config_contracts.py`.
+- Scaffold for Whole-Colony Honeybee Simulation"; "FlyBody" → "FlyBody").
 - Scene rendering and MJCF/GIF/signpost writes belong in `flybody_scene.py`
 - Schematic figures are acceptable only when labeled as schematic or reduced;
 - Scope says exactly which modules are strict, empirical, reduced, or
@@ -338,6 +355,32 @@
 - [@vaxenburg2025flybody; @todorov2012mujoco] with a reduced
 - [@vaxenburg2025flybody] and a honeybee MJCF body plan, but the
 - [@vaxenburg2025flybody] inside MuJoCo [@todorov2012mujoco]; the
+- [empirical_beebrain.md](empirical_beebrain.md): curated anatomy/activity source registry and fidelity
+- [flybody_integration.md](flybody_integration.md): BeeBody's FlyBody render path and modified
+- [visualization_gallery.md](visualization_gallery.md): FlyBody 3D, empirical, reduced schematic,
+- [x] ISC-105: No `src/` Python module exceeds 1000 lines — split `figures.py`, `methods.py`, `empirical_ingest.py`, `flybody_scene.py` into focused submodules (2026-05-25)
+- [x] ISC-106: No `scripts/*.py` exceeds 250 lines (template script gate) — fetch logic → `brain/empirical_fetch.py`; manifest/verification → `visualization/animation_manifest.py`, `bee_render_verification.py`; scripts at 52/43/171/101 lines (2026-05-25)
+- [x] ISC-108: Empirical ingest/parsers live in `src/beestack/brain/` — `brain/empirical_ingest.py` + `empirical_ingest_reports.py`; script is 40-line wrapper
+- [x] ISC-119: Calcium narrative in `00_abstract`/`09_empirical_results`/`14_roadmap` reflects parsed-citation-anchor state, internally consistent with `EMPIRICAL_KNOWN_GAP_COUNT=0` (was: "not yet local or parseable, records this as a *gap*" while .mat.zip is on disk, parser_status=parsed, gap=0 — self-contradiction). Honest distinction: parsed-anchor ≠ model-integrated (calcium feeds only reporting/figures, not orchestrator/brain step)
+- [x] ISC-15: BeeBody — `flybody_adapter.py` references FlyBody tasks (WalkImitation, FlightImitationWBPG, WingBeatPatternGenerator, walker_xml_path, rollout_and_render)
+- [x] ISC-17: BeeBody — `flybody_scene.py` produces valid multi-bee MJCF scene XML with prefixed bodies/joints/actuators
+- [x] ISC-22: BeeBrain — waggle-follower parsers handle Hadjitofi-Webb Figshare CSVs (per-frame, binned, model-error, reduced-error, straightness)
+- [x] ISC-28: BeeSwarm — reduced dance recruitment, pheromone gradients, task allocation, BEEHAVE colony summary fields present and finite
+- [x] ISC-29: BeeSwarm — recruitment diagnostics include empirical follower confidence, follower-alignment, stop-signal factor, colony food need, per-agent probabilities
+- [x] ISC-32: Research — `ResearchSuiteReport` includes 5 module scorecards, visualization records, empirical evidence records, sensitivity sweeps, known gaps
+- [x] ISC-36: Research — fidelity labels preserved (strict FlyBody/MuJoCo for Body/Swarm production; empirical-reduced for Brain; reduced-validated for Mind/Niche/non-visual Swarm)
+- [x] ISC-37: Visualization — figure modules produce non-blank PNGs (pixel-variance probe) for module/empirical/methods/research/synthesis
+- [x] ISC-44: Anti: No module fabricates empirical completeness — missing upstream data surfaces as an explicit gap, never an invented value
+- [x] ISC-54: `scripts/generate_animations.py` runs; reduced-kernel animations produced
+- [x] ISC-55: `scripts/verify_bee_render.py` runs; reports walk/flight/swarm checks (FlyBody-gated paths `[DEFERRED-VERIFY]` if env-limited)
+- [x] ISC-57: `scripts/fetch_empirical_bee_data.py --metadata-only` runs and writes catalog/manifests
+- [x] ISC-58: `scripts/analyze_empirical_bee_data.py` runs, writes `output/data/empirical_analysis.json`
+- [x] ISC-65: Every script is a thin orchestrator (no domain algorithm defined in script body — review audit) — **closed 2026-05-25:** `scripts/analyze_empirical_bee_data.py` (40 lines) and `scripts/signpost_project_tree.py` (42 lines) delegate to `src/`; empirical ingest in `brain/empirical_ingest.py`
+- [x] ISC-7.2: File-writing modules are integration/presentation adapters only (visualization figures, body/bee_mjcf asset bundle, body/flybody_scene render) whose external consumers (matplotlib, FlyBody `walker_xml_path`, MuJoCo) require filesystem artifacts, invoked by thin scripts per AGENTS.md rule 2 — no pure domain kernel calls them
+- [x] ISC-76: BeeBrain empirical gate — parseable fraction satisfies the configured gate and remaining blockers are fully documented
+- [x] ISC-97: Zero stale-brand stragglers — `grep -rni 'flybody'` across src/docs/manuscript/tests/README/ISA/scripts returns 0 (all `{{REAL_FLYBODY_*}}` tokens preserved)
+- [x] ISC-98: Project-identity strings consistent across `config.yaml`, `pyproject.toml`, `manifest.py` model_card, `00_abstract.md`, `README.md` (evidence-typed-scaffold framing; no "digital twin"/"FlyBody" identity use)
+- [x] ISC-99: `documentation_audit._is_fidelity_line` token aligned to the rebrand ("flybody"); doc-audit gate still passes post-rebrand (488 fidelity claims ≥ 3, 0 unresolved, 0 missing outputs, signposting complete)
 - `ArrayLimits` from `beestack.brain.empirical_data`; derived channel ×
 - `ArrayLimits` is a pure policy record in `empirical_data`, shared by tabular and
 - `BEESTACK_FLYBODY_PATH` or `BeeStackConfig.flybody.local_fork_path` can point
@@ -367,6 +410,7 @@
 - `FlyBodySceneArtifact`
 - `FlyBodySceneRenderConfig.as_dict()` also declares the scalar
 - `FlyBodySceneRenderConfig`
+- `_float_from_nested`), empirical_data parser raises + the paoli relabel
 - `analyze_empirical_bee_data.py` integrates downloaded Honeybee Standard Brain
 - `analyze_empirical_bee_data.py` is intentionally network-gated. When no local
 - `backend="reduced"`; strict mode rejects this API regardless of installed packages
@@ -380,6 +424,8 @@
 - `beeswarm_waggle_dance_long.gif` are production FlyBody-generated BeeBody
 - `beeswarm_waggle_dance_long.gif`: long strict FlyBody/MuJoCo scene with the
 - `body/`: BeeBody, FlyBody adapter, generated MJCF, kinematics, energetics.
+- `body/flybody_scene_signpost.py` (see root `AGENTS.md` rule 1).
+- `brain/empirical_ingest.py`; split `figures.py` and `methods.py` into submodules;
 - `brain_data_parseable_fraction` must satisfy the configured empirical
 - `build_empirical_template_bank(panels, cfg)`
 - `build_flybody_modification_plan()` emits a machine-readable plan covering:
@@ -390,10 +436,11 @@
 - `current_empirical_analysis(project_root, cfg)` admits evidence only when raw
 - `current_empirical_analysis(project_root, cfg)` requires a successful current
 - `dance_recruitment_diagnostics()` for empirical waggle confidence,
+- `documentation_signpost.py` + `finalize_project_outputs`; empirical ingest to
+- `empirical.py` excitatory/inhibitory fractions corrected for the negated-ΔF/F
 - `empirical_alignment_score()`
 - `empirical_analysis.py` validates panels, computes response statistics, builds
 - `empirical_anatomy_datasets()`
-- `empirical_beebrain.md`: curated anatomy/activity source registry and fidelity
 - `empirical_brain_datasets()`
 - `empirical_data.py` adds real-format parsers for
 - `empirical_figures.py` renders supplied response heatmaps, native-unit panel
@@ -406,7 +453,6 @@
 - `flight_future_steps` horizons preserve the selected FlyBody task defaults;
 - `flybody_adapter.py` loads it into FlyBody `WalkImitation` through
 - `flybody_contact_report_markdown(artifacts)`
-- `flybody_integration.md`: BeeBody's FlyBody render path and modified
 - `flybody_scene.py` reuses the same generated BeeBody MJCF to build strict
 - `flybody_scenes/waggle_long/contact_metrics.json` for manuscript visual
 - `flybody`: FlyBody action dimension, local fork path, walk-imitation
@@ -513,10 +559,10 @@
 - `utils/` owns cross-cutting pure helpers. `orchestrator.py` steps a reduced
 - `uv lock --check`, `pytest --cov=src`, metadata-only empirical fetches,
 - `uv run python scripts/analyze_empirical_bee_data.py` and
-- `visualization_gallery.md`: FlyBody 3D, empirical, reduced schematic,
 - `waggle_3d_scenario.md`: strict short and long BeeBody/FlyBody/MuJoCo waggle
 - `walker_xml_path` before rendering with `flybody.utils.rollout_and_render`. This is evidence of
 - `{{DIGITAL_TWIN_READY}}`. The signed reduced-run thermal-error change is
+- `{{REAL_FLYBODY_*}}` tokens preserved); fixed figures.py graphical-abstract
 - a directory is canonical source, generated output, downloaded data, or
 - a sidecar-validated figure, a downloaded source, or a named gap. The
 - access allows it. It then projects those data into reduced BeeBrain contracts:
@@ -525,6 +571,7 @@
 - active-sensing drive, and empirical-alignment diagnostics. BeeStack does not yet
 - adapter boundary, generated MJCF body plans, reduced telemetry, observations,
 - adapters are explicit: `brain/empirical_fetch.py` performs guarded curated
+- adapters, whose external consumers (matplotlib output paths, FlyBody
 - advances its reduced niche thermal state independently.
 - allocation, colony-level EFE aggregation, and strict FlyBody/MuJoCo
 - allowlist, and forbidden-pattern scans pass before release. Empirical fetch
@@ -551,6 +598,9 @@
 - animations: {{REAL_FLYBODY_ANIMATION_COUNT}} FlyBody/MuJoCo
 - antennal summaries, and {{EMPIRICAL_TEMPLATE_COUNT}} templates with
 - apiary-genetics state or measured managed-U.S. bottleneck in the reduced baseline.
+- applied to vision/waggle/energetics/flybody_scene/empirical (Honest-Fidelity
+- architecture or the strict-FlyBody/MuJoCo vs reduced-kernel fidelity contract.
+- archive was "not yet local or parseable" in THREE sections while it was downloaded
 - assembly instead of fabricating a `not_yet_generated` zero panel. Missing empirical
 - atlas and registered empirical panels (odor maps, antennal kinematics,
 - availability analysis, reduced and separate animation/render workflows, report
@@ -567,6 +617,7 @@
 - but invalidate current measurements through `output/data/empirical_availability.json`.
 - by FlyBody-generated scene XMLs, rendered by MuJoCo, and supported by finite
 - calibration result. Strict FlyBody/MuJoCo scenes provide executable body
+- canonical-deterministic) with ONE MAJOR regression: `empirical_data.py`
 - claim verification, empirical parsing, or biological validation. A resolving
 - claims, empirical-data scope, or public-method comparisons. Current external
 - clearly when FlyBody or MuJoCo is unavailable.
@@ -578,6 +629,7 @@
 - configured and long waggle-dance scenes ([@fig:beebody_flybody_morphology];
 - confirm `output/data/empirical_sources/virtual-honeybee-standard-brain/`
 - connectivity and full-bearing degree headings. Optional empirical alignment
+- constant + its honeybee-hovering basis; flybody_scene._render_scene_frames
 - contain null unavailable observations; existing omitted empirical means remain
 - contains registries, typed records, parsers, and tests; downloaded archives stay
 - contracts, configuration knobs, diagnostics, empirical evidence,
@@ -595,7 +647,9 @@
 - directory, including generated output leaves such as FlyBody copied assets,
 - do not describe a blank odor or zero-imputed alignment as an empirical selection.
 - do not let diagnostic art stand in for FlyBody/MuJoCo or empirical evidence.
+- docs/manuscript/AGENTS.md L40); iter-11 also relativized the empirical fetch manifests
 - does not acquire data, construct a default bank, or turn synthetic priors empirical:
+- does not rerun FlyBody, rebuild the integrated model, retrieve empirical
 - downloaded and parseable fractions, plus an explicit module/modality
 - downloaded and parsed BeeBrain data. A claim about policy selection,
 - downloaded and parsed; absent empirical JSON should be treated as a data
@@ -603,21 +657,26 @@
 - downloaded. `scripts/analyze_empirical_bee_data.py` should print a skip message
 - downloaded/parseable scorecard and module/modality matrix.
 - empirical BeeBrain evidence: `output/data/empirical_analysis.json` and
+- empirical calcium excitatory/inhibitory fraction labels inverted), a synthesis
 - empirical claims still require current source-bound payloads.
 - empirical claims.
 - empirical dataset provenance, calcium-trace summaries, odor-template
 - empirical evidence records, visualization inventories, sensitivity sweeps, and
+- empirical fetch manifests + output-statistics relativized at the generator). Source
 - empirical follower confidence without breaking existing call sites.
 - empirical follower summaries are separate from the fixed synthetic dance scenario.
 - empirical images are rejected from the manuscript.
+- empirical orchestrator, triple-pass methods I/O. Report at
 - empirical panels, {{ANTENNAL_SUMMARY_COUNT}} antennal summaries, and
 - empirical sources; the mind, communication, and niche layers ship as
 - empirical traces to make reports look complete.
 - empirical validation, uncertainty, and applicability boundaries instead of
 - empirical values, root-aware provenance, and verified download-completion records.
 - empirical, render-verification, and integrity scripts have already run in the
+- empirical.summarize_calcium_trials documents the recording-onset latency
 - empirical:
 - empirical_completeness_threshold: 0.5
+- empirical_data/animations coverage): full suite **96 passed, 0 failed,
 - energetics. Production rendering runs through FlyBody tasks
 - evenly sampled frames from the single-bee FlyBody walking and wing-beat flight
 - evidence, visualization provenance, deterministic reduced-kernel sensitivity
@@ -631,14 +690,17 @@
 - figures, some are reduced-kernel diagnostics, and some are schematic
 - flight tasks driven through MuJoCo [@vaxenburg2025flybody;
 - flybody:
+- flybody_scene.py write XML/GIF/README/AGENTS; anatomy.py reads archives) which
 - flybody_scene_substeps: 4
 - following quantities are inherited from FlyBody defaults rather than
 - for generated FlyBody assets, empirical dataset leaves, diagnostic folders, LLM
 - formats, sensitivity sweeps with fewer than two values, invalid empirical
 - fractions, empirical odor separability, aftersmell/post-odor response,
 - fresh empirical, FlyBody, and visualization provenance inputs.
+- from 10 modules; empirical ingest and signpost logic stranded in scripts;
 - from configuration to hydrated manuscript. The driver executes selected reduced
 - from reduced schematic output.
+- gate (code-quality, BeeBody, BeeSwarm strict scenes, BeeBrain empirical,
 - generated audits, and `CHANGELOG.md`. Empty DOI, unavailable empirical analysis
 - generated honeybee MJCF body plan that FlyBody loads through `walker_xml_path`.
 - graph recorded in `output/animations/flybody_scenes/waggle/contact_metrics.json`
@@ -646,7 +708,10 @@
 - guarded empirical acquisition and FlyBody/visualization presentation adapters
 - heading). Reduced body heating/cooling are elapsed-time rates, calibrated only
 - helper adds empirical follower confidence, follower-alignment score, stop-signal
+- hits (was 3 prose copies + 1 generated figure caption); EMPIRICAL_KNOWN_GAP_COUNT=0
+- hydration helpers, and their consumers (matplotlib, FlyBody `walker_xml_path`,
 - identical rendering, dependency environments, metadata timestamps, or empirical
+- identity and pervasive "FlyBody" language were accurate fidelity claims.
 - inhibition kernel is a reduced contrast-sharpening design motivated by
 - integration consumes `Observation.heading_deg`, a reduced full-bearing compass
 - interfaces, not an always-populated empirical dynamics model.
@@ -669,6 +734,7 @@
 - model Varroa titers, viral loads, or survey-derived loss rates in the reduced baseline; this
 - model cards, methods panels, and hydrated manuscript sections. A reduced
 - module readiness, simulation telemetry, visualization artifacts, empirical
+- modules are script-invoked presentation/FlyBody adapters per AGENTS.md rule 2);
 - must not appear in the production `real_flybody_3d` manifest group.
 - name-aware BeeStack-to-FlyBody configured tripod-pattern leg controls, not a
 - names, paths, and reproducible commands. Claim strict FlyBody/MuJoCo only for
@@ -690,12 +756,14 @@
 - observed zero error remains a valid score of one; no empirical summary at all
 - of executed cadence: the reduced loop selects a policy each control tick and does
 - of module readiness, simulation telemetry, empirical parseability, visual
+- offenders sit on the FlyBody/MuJoCo-gated path (`# pragma: no cover`) that
 - on top of the FlyBody execution path: verification measures non-blank
 - optional empirical-data gates that distinguish absent public payloads from
 - orientation but not biomechanical or empirical evidence.
 - output/            Regeneratable artifacts and raw empirical downloads
 - outputs and {{REDUCED_ANIMATION_COUNT}} reduced schematic outputs. The
 - outputs, empirical BeeBrain evidence, reduced kernels, validation reports,
+- outputs.md; README FlyBody hard-fail wording corrected; scripts/README IO-helper
 - panels, Jernigan frame-level antennal movement rows, and empirical template
 - panels. Empirical correlations remain signed correlations and angles retain their
 - parameters. Configured odor names do not create an empirical template bank.
@@ -706,6 +774,7 @@
 - per-frame features, binned antenna features, model error tables, reduced
 - place to check whether an output is FlyBody 3D, empirical, reduced schematic,
 - plans, contact metrics, and render sidecars [@vaxenburg2025flybody;
+- presentation layer (65 `savefig`/`mkdir` sites) and the FlyBody asset/scene
 - project depends on the upstream FlyBody package through uv, then writes a
 - public APIs, contracts, config knobs, validations, diagnostics, empirical
 - public empirical payloads are present and parseable.
@@ -713,6 +782,7 @@
 - raise `FlyBodyUnavailableError` instead of falling back to reduced or Matplotlib
 - raw empirical payloads, not only summaries and figure names. Do not edit sealed
 - raw external empirical archives or large third-party payloads that can be
+- real-data no-mock tests (parse_tabular honest-failure + `empirical_analysis`
 - records, empirical registry/evidence rows, evidence availability states,
 - recruitment threshold integrating decoded dance confidence, empirical
 - reduced backend uses a small voxel grid but exposes replacement points for sparse
@@ -731,10 +801,12 @@
 - remain reduced deterministic kernels with explicit contracts and labeled gaps.
 - remain reduced deterministic kernels, with declared feedback distinguished from
 - remain separate from empirical observation means and biological calibration.
+- rename of ~61 "flybody" sites across src docstrings/strings, 23 docs,
 - render methods. Reduced observations carry `heading_deg` as a full-bearing
 - renderer uses FlyBody walking and flight tasks
 - renderers when FlyBody is absent. BeeBrain downloads and analyzes curated public
 - rendering in `body.flybody_scene`: those strict small scenes impose scripted
+- reporting/figures/`empirical_alignment` scoring, NOT the orchestrator/brain step;
 - reports `backend="reduced"`; strict state-based use refuses even when FlyBody is
 - reports odor `{{FINAL_EMPIRICAL_ODOR}}` and alignment
 - repositories. Do not claim BeeStack parses them until empirical registration
@@ -785,6 +857,7 @@
 - that contract: it separates strict rendered physics, empirical availability,
 - the I/O owner may mark retained historical empirical figures `historical_unavailable`
 - the blocker, not to substitute synthetic empirical data.
+- the only coverage of the FlyBody-mode adapter wiring; removing it would both
 - the prerequisite analysis, empirical, visual-verification, and integrity scripts
 - the real FlyBody/MuJoCo path, not a fabricated renderer.
 - the reduced baseline. Its contribution is narrower: typed contracts, empirical
@@ -794,10 +867,14 @@
 - the source-refresh ledger, and claims that need empirical payloads stay
 - them and their completion records under `output/data/empirical_sources/`; upstream
 - thermal traces. Empirical anchor data are summarized in [@sec:empirical_results];
+- these four panels come from the deterministic reduced kernels described above, not calibrated colony behavior.
+- thinnest non-FlyBody-gated branches — synthesis validation/edge
 - third-party source payloads under `output/data/empirical_sources/` are
 - through FlyBody/MuJoCo tasks; the brain layer is anchored to public
 - through deterministic reduced communication, pheromone, and
 - tick and does not execute MuJoCo substeps. Strict FlyBody/MuJoCo scenes are
+- tier (strict FlyBody/MuJoCo, empirical-anchored, reduced-validated kernel);
+- title; aligned `documentation_audit._is_fidelity_line` token "flybody"
 - to a checked-out BeeStack FlyBody fork. Render size, camera, task horizon, and
 - unavailable empirical observations kept distinct from measured zero; and
 - under `output/data/empirical_sources/`.
@@ -818,6 +895,7 @@
 - waggle, and long waggle scenes plus a reduced recruitment-field summary; Brain,
 - waggle-dance GIFs that hard-fail without FlyBody, plus reduced Brain, Mind,
 - waggle-decoding, and empirical-alignment fields. The AL channel
+- waggle.decode_waggle documents the nominal 1 s↔1 km reduced-kernel identity
 - where FlyBody/MuJoCo evidence ends and BEEHAVE-compatible, reduced
 - workbook/CSV/MAT empirical panels are present, it exits successfully with a
 - written to `output/reports/flybody_contact_physics.md` and
@@ -887,7 +965,11 @@
 - | `{#fig:brain_data_completeness_matrix}` | `09_empirical_results.md` | `empirical/brain_data_completeness_matrix.png` |
 - | `{#fig:brain_methods_completeness}` | `06_methods_brain_mind.md` | `methods/beebrain_methods_empirical_completeness.png` |
 - | `{#fig:brain_multimodal_source_map}` | `09_empirical_results.md` | `empirical/bee_brain_multimodal_source_map.png` |
+- ~61 stale "flybody" sites bulk-renamed across src/docs/manuscript/tests/
+- ~all in the visualization *presentation layer* plus FlyBody asset/scene
+- — a pragmatic test double for the optional ~0.5GB FlyBody/MuJoCo git
 - — brain spatial/snRNA-seq validation tasks against reduced AL–MB–CX backends
+- → "flybody" so the doc-audit gate still detects FlyBody fidelity lines
 
 ## Missing Output References
 

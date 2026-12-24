@@ -110,6 +110,10 @@ def test_module_coverage_and_model_card_include_five_modules() -> None:
         "BeeNiche",
     ]
     assert all(m.implemented_contracts for m in coverage)
+    bee_body = next(module for module in coverage if module.module == "BeeBody")
+    assert "CI fallback" not in bee_body.fidelity_note
+    assert "Strict FlyBody walk and WPG production renders" in bee_body.fidelity_note
+    assert "separate opt-in path" in bee_body.fidelity_note
     card = model_card(cfg)
     assert card["name"] == "BeeStack"
     assert len(card["modules"]) == 5
@@ -127,6 +131,19 @@ def test_module_coverage_and_model_card_include_five_modules() -> None:
         "virtual-honeybee-standard-brain"
     )
     assert card["reproducibility"]["manifest_driven"] is True
+
+
+def test_generated_module_coverage_matches_manifest_fidelity_contract() -> None:
+    cfg = BeeStackConfig()
+    expected = {module.module: module.fidelity_note for module in module_coverage(cfg)}
+    assert all("CI fallback" not in note for note in expected.values())
+    for relative in (
+        "output/data/module_coverage.json",
+        "output/data/model_card.json",
+    ):
+        payload = json.loads((PROJECT_ROOT / relative).read_text(encoding="utf-8"))
+        modules = payload["modules"] if isinstance(payload, dict) else payload
+        assert {row["module"]: row["fidelity_note"] for row in modules} == expected
 
 
 def test_stack_integrity_review_is_typed_serializable_and_module_complete() -> None:

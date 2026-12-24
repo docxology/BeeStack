@@ -8,11 +8,11 @@
 - Bee silhouette score: `1.000`
 - Locomotion score: `1.000`
 - Frames: `24`
-- Motion pixels: `675513`
-- Mean adjacent motion pixels: `208072.1`
-- Amber body fraction: `0.0206`
-- Translucent wing/membrane fraction: `0.0533`
-- Dark stripe/eye fraction: `0.1781`
+- Motion pixels: `676871`
+- Mean adjacent motion pixels: `222511.8`
+- Amber body fraction: `0.0211`
+- Translucent wing/membrane fraction: `0.0525`
+- Dark stripe/eye fraction: `0.1776`
 - Debug-aid color fraction: `0.000000`
 
 ## Present Bee Cues
@@ -61,15 +61,15 @@
 - Locomotion mode: `flight`
 - GIF: `output/animations/beebody_flybody_flight.gif`
 - MJCF: `output/animations/flybody_bee/assets/apis_mellifera_worker.xml`
-- Score: `0.991`
+- Score: `0.989`
 - Bee silhouette score: `1.000`
 - Locomotion score: `1.000`
 - Frames: `24`
-- Motion pixels: `519027`
-- Mean adjacent motion pixels: `179441.9`
-- Amber body fraction: `0.0235`
-- Translucent wing/membrane fraction: `0.0185`
-- Dark stripe/eye fraction: `0.3381`
+- Motion pixels: `518660`
+- Mean adjacent motion pixels: `179584.1`
+- Amber body fraction: `0.0240`
+- Translucent wing/membrane fraction: `0.0181`
+- Dark stripe/eye fraction: `0.3388`
 - Debug-aid color fraction: `0.000000`
 
 ## Present Bee Cues
@@ -124,7 +124,7 @@
 - Scene XML: `output/animations/flybody_scenes/collision/collision_flybody_scene.xml`
 - Contact report: `output/animations/flybody_scenes/collision/contact_metrics.json`
 - Backend: `flybody-generated-mjcf+mujoco.MjModel+MjData+Renderer`
-- Motion pixels: `777355`
+- Motion pixels: `776952`
 - Bee-bee contact pairs: `bee_00-bee_01, bee_00-bee_02, bee_00-bee_09, bee_01-bee_02, bee_01-bee_07, bee_01-bee_09, bee_02-bee_03, bee_03-bee_04, bee_04-bee_05, bee_05-bee_06, bee_06-bee_07, bee_07-bee_08, bee_08-bee_09`
 - Floor contacts: `5`
 - Follower orientation error: `0.000` deg
@@ -137,7 +137,7 @@
 - Scene XML: `output/animations/flybody_scenes/waggle/waggle_flybody_scene.xml`
 - Contact report: `output/animations/flybody_scenes/waggle/contact_metrics.json`
 - Backend: `flybody-generated-mjcf+mujoco.MjModel+MjData+Renderer`
-- Motion pixels: `448735`
+- Motion pixels: `446855`
 - Bee-bee contact pairs: `bee_01-bee_02, bee_01-bee_10, bee_02-bee_03, bee_03-bee_04, bee_04-bee_05, bee_05-bee_06, bee_06-bee_07, bee_07-bee_08, bee_08-bee_09, bee_09-bee_10`
 - Floor contacts: `22`
 - Follower orientation error: `19.096` deg
@@ -150,7 +150,7 @@
 - Scene XML: `output/animations/flybody_scenes/waggle_long/waggle_long_flybody_scene.xml`
 - Contact report: `output/animations/flybody_scenes/waggle_long/contact_metrics.json`
 - Backend: `flybody-generated-mjcf+mujoco.MjModel+MjData+Renderer`
-- Motion pixels: `486715`
+- Motion pixels: `484930`
 - Bee-bee contact pairs: `bee_01-bee_02, bee_01-bee_10, bee_02-bee_03, bee_03-bee_04, bee_04-bee_05, bee_05-bee_06, bee_06-bee_07, bee_07-bee_08, bee_08-bee_09, bee_09-bee_10`
 - Floor contacts: `89`
 - Follower orientation error: `19.096` deg

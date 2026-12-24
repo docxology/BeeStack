@@ -43,13 +43,13 @@
   "plot_data_path": "output/figures/beestack_evidence_ladder_data.json",
   "priority": "primary",
   "quality": {
-    "height_px": 1045,
+    "height_px": 1046,
     "max_intensity": 255,
-    "mean_intensity": 247.20091989216596,
+    "mean_intensity": 247.20834923732198,
     "min_intensity": 0,
     "mode": "RGBA",
     "nonzero_histogram_bins": 256,
-    "std_intensity": 31.890272171623472,
+    "std_intensity": 31.958120366760653,
     "width_px": 2144
   },
   "regeneration_command": "uv run python scripts/analysis_pipeline.py",
@@ -64,13 +64,13 @@
   "validation_status": "nonblank quality sidecar and plot data generated",
   "visual_quality": {
     "aspect_class": "balanced",
-    "aspect_ratio": 2.052,
+    "aspect_ratio": 2.05,
     "figure_role": "overview",
-    "height_px": 1045,
+    "height_px": 1046,
     "label_density": "dense",
     "manuscript_use": "manuscript_primary",
     "max_dimension_px": 2144,
-    "min_dimension_px": 1045,
+    "min_dimension_px": 1046,
     "readability_status": "pass",
     "width_px": 2144
   }

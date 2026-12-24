@@ -22,7 +22,7 @@ calibrated against a honey-bee biomechanics dataset:
 - contact friction at thoracic and abdominal surfaces,
 - antennal stiffness and damping at the scape and pedicel.
 
-The visual score 0.991 and MJCF/color cue score
+The visual score 0.989 and MJCF/color cue score
 1.000 are engineering heuristics. They check declared
 morphology cues and rendered color/motion statistics, not reference-silhouette
 overlap, gait classification, or biological kinetics.

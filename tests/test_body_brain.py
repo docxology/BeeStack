@@ -491,6 +491,7 @@ def test_honeybee_standard_brain_anatomy_parsers(tmp_path: Path) -> None:
     assert not asset_record.downloaded  # A local parse is not proof of transfer completion.
     assert atlas_download_records_from_dicts((asset_record.as_dict(),))[0].sha256 is None
     assert record.as_dict()["downloaded"] is True
+    assert record.as_dict()["skipped_existing"] is True
     assert inventory.as_dict()["vrml_count"] == 1
     assert abbreviations[0].as_dict()["abbreviation"]
     summary = summarize_anatomy((record,), (inventory,), abbreviations)
@@ -529,6 +530,37 @@ def test_honeybee_standard_brain_anatomy_parsers(tmp_path: Path) -> None:
         parse_tabular_odor_response_rows(
             "empty", [], "odor", "response", "channel", "modality", "units"
         )
+
+
+def test_atlas_download_deserializer_rejects_non_boolean_status() -> None:
+    base = {
+        "dataset_id": "virtual-honeybee-standard-brain",
+        "asset_id": "fixture-atlas",
+        "url": "https://example.org/HBSLabels.zip",
+        "local_path": "output/data/empirical_sources/fixture/HBSLabels.zip",
+        "size_bytes": 12,
+    }
+    defaults = atlas_download_records_from_dicts((base,))[0]
+    assert defaults.downloaded is False
+    assert defaults.skipped_existing is False
+    for field in ("downloaded", "skipped_existing"):
+        for value in ("false", "true", 1, 0, None):
+            with pytest.raises(ValueError, match=field):
+                atlas_download_records_from_dicts(({**base, field: value},))
+    for downloaded in (False, True):
+        for skipped in (False, True):
+            record = AtlasDownloadRecord(
+                dataset_id="virtual-honeybee-standard-brain",
+                asset_id="fixture-atlas",
+                url="https://example.org/HBSLabels.zip",
+                local_path="output/data/empirical_sources/fixture/HBSLabels.zip",
+                size_bytes=12,
+                downloaded=downloaded,
+                skipped_existing=skipped,
+            )
+            round_tripped = atlas_download_records_from_dicts((record.as_dict(),))[0]
+            assert round_tripped.downloaded is downloaded
+            assert round_tripped.skipped_existing is skipped
 
 
 def test_waggle_follower_dataset_parser_and_diagnostics() -> None:

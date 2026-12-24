@@ -86,7 +86,7 @@ unavailable empirical observations kept distinct from measured zero; and
 `output/` holds regenerated analyses alongside retained source payloads and
 completion records; regenerability does not grant deletion permission. Every
 non-cache directory is signposted, with
-75 directories covered by local README and
+74 directories covered by local README and
 AGENTS files so that downstream agents — human or LLM — can pick up the
 project without rediscovering its structure.
 

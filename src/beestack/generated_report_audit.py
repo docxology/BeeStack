@@ -7,6 +7,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
+from .brain.empirical_status import download_manifest_consistency_failures
+
 CURRENT_EVIDENCE_STATES = frozenset({"parsed", "generated"})
 ABSENT_EVIDENCE_STATES = frozenset(
     {"registered_absent", "network_gated_absent", "missing_optional", "analysis_unavailable"}
@@ -22,6 +24,7 @@ class GeneratedReportAudit:
     missing_current_evidence_paths: tuple[str, ...]
     unsupported_report_claims: tuple[str, ...]
     project_root_path_leaks: tuple[str, ...] = ()
+    download_manifest_inconsistencies: tuple[str, ...] = ()
 
     @property
     def passed(self) -> bool:
@@ -30,6 +33,7 @@ class GeneratedReportAudit:
             or self.missing_current_evidence_paths
             or self.unsupported_report_claims
             or self.project_root_path_leaks
+            or self.download_manifest_inconsistencies
         )
 
     def as_dict(self) -> dict[str, object]:
@@ -65,7 +69,16 @@ def audit_generated_reports(project_root: Path) -> GeneratedReportAudit:
         )
     )
     path_leaks = _project_root_path_leaks(project_root, data_dir, reports_dir)
-    return GeneratedReportAudit(stale_reports, missing_evidence, unsupported, path_leaks)
+    download_manifest_failures = download_manifest_consistency_failures(
+        data_dir / "empirical_sources", project_root=project_root
+    )
+    return GeneratedReportAudit(
+        stale_reports,
+        missing_evidence,
+        unsupported,
+        path_leaks,
+        download_manifest_failures,
+    )
 
 
 def generated_report_audit_markdown(audit: GeneratedReportAudit) -> str:
@@ -79,6 +92,7 @@ def generated_report_audit_markdown(audit: GeneratedReportAudit) -> str:
         f"- Missing current evidence paths: `{len(audit.missing_current_evidence_paths)}`",
         f"- Unsupported report claims: `{len(audit.unsupported_report_claims)}`",
         f"- Project-root path leaks: `{len(audit.project_root_path_leaks)}`",
+        f"- Download manifest inconsistencies: `{len(audit.download_manifest_inconsistencies)}`",
         "",
         "## Stale Report Files",
         "",
@@ -90,6 +104,8 @@ def generated_report_audit_markdown(audit: GeneratedReportAudit) -> str:
     lines.extend(_list_or_none(audit.unsupported_report_claims))
     lines.extend(["", "## Project-Root Path Leaks", ""])
     lines.extend(_list_or_none(audit.project_root_path_leaks))
+    lines.extend(["", "## Download Manifest Inconsistencies", ""])
+    lines.extend(_list_or_none(audit.download_manifest_inconsistencies))
     lines.append("")
     return "\n".join(lines)
 

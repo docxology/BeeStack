@@ -47,13 +47,13 @@
   "plot_data_path": "output/figures/beebrain_beemind_anatomy_policy_map_data.json",
   "priority": "primary",
   "quality": {
-    "height_px": 1027,
+    "height_px": 1028,
     "max_intensity": 255,
-    "mean_intensity": 250.6718067569806,
+    "mean_intensity": 250.67625621599367,
     "min_intensity": 0,
     "mode": "RGBA",
     "nonzero_histogram_bins": 256,
-    "std_intensity": 28.02969077346608,
+    "std_intensity": 27.925472843791663,
     "width_px": 1928
   },
   "regeneration_command": "uv run python scripts/analysis_pipeline.py",
@@ -72,13 +72,13 @@
   "validation_status": "nonblank quality sidecar and plot data generated",
   "visual_quality": {
     "aspect_class": "balanced",
-    "aspect_ratio": 1.877,
+    "aspect_ratio": 1.875,
     "figure_role": "overview",
-    "height_px": 1027,
+    "height_px": 1028,
     "label_density": "moderate",
     "manuscript_use": "manuscript_primary",
     "max_dimension_px": 1928,
-    "min_dimension_px": 1027,
+    "min_dimension_px": 1028,
     "readability_status": "pass",
     "width_px": 1928
   }

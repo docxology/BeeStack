@@ -23,13 +23,13 @@
   "plot_data_path": "output/figures/research/research_validation_scorecard_data.json",
   "priority": "indexed",
   "quality": {
-    "height_px": 748,
+    "height_px": 750,
     "max_intensity": 255,
-    "mean_intensity": 190.72074341100077,
+    "mean_intensity": 190.67868055555556,
     "min_intensity": 0,
     "mode": "RGBA",
-    "nonzero_histogram_bins": 254,
-    "std_intensity": 73.97833666826911,
+    "nonzero_histogram_bins": 255,
+    "std_intensity": 74.0140327203491,
     "width_px": 1344
   },
   "regeneration_command": "uv run python scripts/run_research_suite.py",
@@ -41,13 +41,13 @@
   "validation_status": "nonblank image, quality sidecar, and plot data passed",
   "visual_quality": {
     "aspect_class": "balanced",
-    "aspect_ratio": 1.797,
+    "aspect_ratio": 1.792,
     "figure_role": "dashboard",
-    "height_px": 748,
+    "height_px": 750,
     "label_density": "moderate",
     "manuscript_use": "indexed_gallery",
     "max_dimension_px": 1344,
-    "min_dimension_px": 748,
+    "min_dimension_px": 750,
     "readability_status": "gallery",
     "width_px": 1344
   }

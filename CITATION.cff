@@ -7,5 +7,5 @@ authors:
     given-names: Daniel Ari
     orcid: "https://orcid.org/0000-0001-6232-9096"
 repository-code: "https://github.com/docxology/BeeStack"
-abstract: "Modular honeybee simulation scaffold in five typed layers — BeeBody (FlyBody locomotion), BeeBrain (odor and waggle-dance decoding), BeeMind (active inference policy selection), BeeSwarm (MuJoCo colony physics, pheromones), BeeNiche (comb, thermals, foraging) — with curated empirical datasets and pytest coverage gates."
+abstract: "Modular honeybee simulation scaffold in five typed layers — BeeBody (FlyBody locomotion), BeeBrain (odor and waggle-dance decoding), BeeMind (active inference policy selection), BeeSwarm (dance recruitment, pheromone fields, and scripted MuJoCo contact scenes), BeeNiche (comb, thermals, foraging) — with curated empirical datasets and pytest coverage gates."
 license: MIT

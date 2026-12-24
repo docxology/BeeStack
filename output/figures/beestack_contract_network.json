@@ -43,13 +43,13 @@
   "plot_data_path": "output/figures/beestack_contract_network_data.json",
   "priority": "supporting",
   "quality": {
-    "height_px": 1062,
+    "height_px": 1063,
     "max_intensity": 255,
-    "mean_intensity": 248.4440122176118,
+    "mean_intensity": 248.45429341525394,
     "min_intensity": 24,
     "mode": "RGBA",
     "nonzero_histogram_bins": 232,
-    "std_intensity": 31.057038929325977,
+    "std_intensity": 30.90531635345544,
     "width_px": 1928
   },
   "regeneration_command": "uv run python scripts/analysis_pipeline.py",
@@ -64,13 +64,13 @@
   "validation_status": "nonblank quality sidecar and plot data generated",
   "visual_quality": {
     "aspect_class": "balanced",
-    "aspect_ratio": 1.815,
+    "aspect_ratio": 1.814,
     "figure_role": "overview",
-    "height_px": 1062,
+    "height_px": 1063,
     "label_density": "dense",
     "manuscript_use": "supporting_gallery",
     "max_dimension_px": 1928,
-    "min_dimension_px": 1062,
+    "min_dimension_px": 1063,
     "readability_status": "gallery",
     "width_px": 1928
   }

@@ -1,4 +1,5 @@
 {
+  "download_manifest_inconsistencies": [],
   "missing_current_evidence_paths": [],
   "passed": true,
   "project_root_path_leaks": [],

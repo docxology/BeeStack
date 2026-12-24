@@ -23,14 +23,14 @@
   "plot_data_path": "output/figures/research/research_visualization_inventory_data.json",
   "priority": "indexed",
   "quality": {
-    "height_px": 1547,
+    "height_px": 1549,
     "max_intensity": 255,
-    "mean_intensity": 240.07306188443343,
+    "mean_intensity": 240.02502296831204,
     "min_intensity": 0,
     "mode": "RGBA",
     "nonzero_histogram_bins": 256,
-    "std_intensity": 41.109298361860056,
-    "width_px": 1945
+    "std_intensity": 41.20148960987083,
+    "width_px": 1938
   },
   "regeneration_command": "uv run python scripts/run_research_suite.py",
   "schema": "beestack.figure.v1",
@@ -41,14 +41,14 @@
   "validation_status": "nonblank image, quality sidecar, and plot data passed",
   "visual_quality": {
     "aspect_class": "balanced",
-    "aspect_ratio": 1.257,
+    "aspect_ratio": 1.251,
     "figure_role": "overview",
-    "height_px": 1547,
+    "height_px": 1549,
     "label_density": "dense",
     "manuscript_use": "indexed_gallery",
-    "max_dimension_px": 1945,
-    "min_dimension_px": 1547,
+    "max_dimension_px": 1938,
+    "min_dimension_px": 1549,
     "readability_status": "gallery",
-    "width_px": 1945
+    "width_px": 1938
   }
 }

@@ -23,13 +23,13 @@
   "plot_data_path": "output/figures/research/beemind_policy_sensitivity_data.json",
   "priority": "indexed",
   "quality": {
-    "height_px": 800,
+    "height_px": 801,
     "max_intensity": 255,
-    "mean_intensity": 247.30836953125,
+    "mean_intensity": 247.31686719725343,
     "min_intensity": 0,
     "mode": "RGBA",
     "nonzero_histogram_bins": 256,
-    "std_intensity": 40.06268583749035,
+    "std_intensity": 40.14275120801811,
     "width_px": 1600
   },
   "regeneration_command": "uv run python scripts/run_research_suite.py",
@@ -41,13 +41,13 @@
   "validation_status": "nonblank image, quality sidecar, and plot data passed",
   "visual_quality": {
     "aspect_class": "balanced",
-    "aspect_ratio": 2.0,
+    "aspect_ratio": 1.998,
     "figure_role": "overview",
-    "height_px": 800,
+    "height_px": 801,
     "label_density": "moderate",
     "manuscript_use": "indexed_gallery",
     "max_dimension_px": 1600,
-    "min_dimension_px": 800,
+    "min_dimension_px": 801,
     "readability_status": "gallery",
     "width_px": 1600
   }

@@ -44,7 +44,7 @@ trajectory off the reference. The configured `future_steps` and
 they are task settings, not measured honeybee planning horizons.
 
 The latest verification run reports a BeeBody visual score of
-0.991 and MJCF/color cue score of
+0.989 and MJCF/color cue score of
 1.000. The latter retains the historical silhouette field
 name but does not measure overlap with a reference silhouette. These are
 engineering cue checks, not measured gait classification or biomechanics.

@@ -43,14 +43,14 @@
   "plot_data_path": "output/figures/body_energy_timeseries_data.json",
   "priority": "primary",
   "quality": {
-    "height_px": 702,
+    "height_px": 704,
     "max_intensity": 255,
-    "mean_intensity": 249.8638521625691,
+    "mean_intensity": 249.8608755123701,
     "min_intensity": 24,
     "mode": "RGBA",
     "nonzero_histogram_bins": 232,
-    "std_intensity": 28.900219490096482,
-    "width_px": 1247
+    "std_intensity": 28.9562813460875,
+    "width_px": 1242
   },
   "regeneration_command": "uv run python scripts/analysis_pipeline.py",
   "schema": "beestack.figure.v1",
@@ -64,14 +64,14 @@
   "validation_status": "nonblank quality sidecar and plot data generated",
   "visual_quality": {
     "aspect_class": "balanced",
-    "aspect_ratio": 1.776,
+    "aspect_ratio": 1.764,
     "figure_role": "overview",
-    "height_px": 702,
+    "height_px": 704,
     "label_density": "compact",
     "manuscript_use": "manuscript_primary",
-    "max_dimension_px": 1247,
-    "min_dimension_px": 702,
+    "max_dimension_px": 1242,
+    "min_dimension_px": 704,
     "readability_status": "pass",
-    "width_px": 1247
+    "width_px": 1242
   }
 }

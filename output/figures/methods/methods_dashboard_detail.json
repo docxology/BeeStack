@@ -43,13 +43,13 @@
   "plot_data_path": "output/figures/methods/methods_dashboard_detail_data.json",
   "priority": "primary",
   "quality": {
-    "height_px": 993,
+    "height_px": 994,
     "max_intensity": 255,
-    "mean_intensity": 243.12690094197288,
+    "mean_intensity": 243.13673149002318,
     "min_intensity": 0,
     "mode": "RGBA",
     "nonzero_histogram_bins": 256,
-    "std_intensity": 49.47754038907642,
+    "std_intensity": 49.67276749098533,
     "width_px": 2216
   },
   "regeneration_command": "uv run python scripts/run_methods_analysis.py",
@@ -64,13 +64,13 @@
   "validation_status": "nonblank image, quality sidecar, and plot data passed",
   "visual_quality": {
     "aspect_class": "wide",
-    "aspect_ratio": 2.232,
+    "aspect_ratio": 2.229,
     "figure_role": "detail",
-    "height_px": 993,
+    "height_px": 994,
     "label_density": "dense",
     "manuscript_use": "manuscript_primary",
     "max_dimension_px": 2216,
-    "min_dimension_px": 993,
+    "min_dimension_px": 994,
     "readability_status": "pass",
     "split_group": "methods_dashboard",
     "width_px": 2216

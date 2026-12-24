@@ -36,7 +36,7 @@ Visual checks operate at several levels:
    statistics, and absence of cyan debug aids. Walking/flight are requested
    render-mode labels, not inferred gait classifications. The field named
    silhouette score is a cue heuristic, not overlap with a reference image.
-   The latest run reports visual score 0.991 and
+   The latest run reports visual score 0.989 and
    MJCF/color cue score 1.000.
 2. **BeeSwarm verification** requires MuJoCo contact reports for
    strict scenes. A strict scene with zero unique contact pairs is
@@ -71,7 +71,7 @@ Validation is also textual and structural.
   digital-twin wording.
 - The **readiness review**
   (`output/reports/project_readiness_review.md`) records
-  75 signposted directories and
+  74 signposted directories and
   prioritizes the next-improvement backlog from the research gaps —
   the current top priority is BeeBrain calcium acquisition completion (P27).
 

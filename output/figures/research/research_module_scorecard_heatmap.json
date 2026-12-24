@@ -45,11 +45,11 @@
   "quality": {
     "height_px": 691,
     "max_intensity": 255,
-    "mean_intensity": 243.43176766316117,
+    "mean_intensity": 243.42840283522912,
     "min_intensity": 0,
     "mode": "RGBA",
     "nonzero_histogram_bins": 256,
-    "std_intensity": 48.278549820770955,
+    "std_intensity": 48.345435868596894,
     "width_px": 1821
   },
   "regeneration_command": "uv run python scripts/run_research_suite.py",
