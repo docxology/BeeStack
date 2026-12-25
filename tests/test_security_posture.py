@@ -170,3 +170,30 @@ def test_security_posture_markdown_reports_failures() -> None:
     assert "Registry URL violations" in markdown
     assert "Forbidden pattern hits" in markdown
     assert "src/example.py:eval(" in markdown
+
+
+def test_security_posture_audit_detects_shell_enabled_subprocess(tmp_path: Path) -> None:
+    project_root = tmp_path
+    (project_root / "BeeStack-threat-model.md").write_text("threat model\n", encoding="utf-8")
+    (project_root / "docs").mkdir()
+    (project_root / "docs" / "security_posture.md").write_text(
+        "security posture\n", encoding="utf-8"
+    )
+    (project_root / "uv.lock").write_text("", encoding="utf-8")
+    (project_root / "src").mkdir()
+    (project_root / "src" / "example.py").write_text(
+        "import subprocess\nsubprocess.run(['ls'], shell=True)\n",
+        encoding="utf-8",
+    )
+
+    audit = audit_security_posture(project_root)
+
+    assert "src/example.py:shell-enabled subprocess" in audit.forbidden_pattern_hits
+    assert not audit.passed
+
+
+def test_project_source_has_no_literal_shell_true_token() -> None:
+    project_root = Path(__file__).resolve().parents[1]
+    for root in ("src", "scripts"):
+        for path in sorted((project_root / root).rglob("*.py")):
+            assert "shell=True" not in path.read_text(encoding="utf-8"), path

@@ -9,7 +9,7 @@ from pathlib import Path
 from .url_policy import audit_registered_download_urls
 
 _FORBIDDEN_SRC_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("shell=True subprocess", re.compile(r"shell\s*=\s*True")),
+    ("shell-enabled subprocess", re.compile(r"shell\s*=\s*True")),
     ("unsafe yaml.load", re.compile(r"yaml\.load\s*\(")),
     ("pickle.loads", re.compile(r"pickle\.loads\s*\(")),
     ("eval(", re.compile(r"\beval\s*\(")),
