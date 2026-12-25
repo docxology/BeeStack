@@ -50,7 +50,7 @@
   "inspection": "structural render checks only; visual inspection is a separate release requirement",
   "pages": 56,
   "pdf": "output/pdf/BeeStack_combined.pdf",
-  "pdf_sha256": "824aaf7c43a45a88c57cbf76ce68e8c6a162b56fde2b9bd6d56c8c8be2bc7237",
+  "pdf_sha256": "07605428a548fec229ea7a27f6c4c589919a34c8849158b273d847fe32344066",
   "python": "3.12.16",
   "schema": "beestack.manuscript_render.v1",
   "source_sha256": {
@@ -448,7 +448,7 @@
     "src/beestack/research/synthesis.py": "682a8e8b8c06909432e0c4d590a7e91fb3bd2374239d1871c4d3335340d005d4",
     "src/beestack/security/__init__.py": "c846de04689eaff7e35b6ef2c5ab7ae35f36abbaa3c841ef9040dffa2c643a29",
     "src/beestack/security/path_safety.py": "76081656b884b8ec00b3c345b520ebf8451ef88428d391efe35b2230da4a084e",
-    "src/beestack/security/posture.py": "d4bd8c7e6a4856651b4763c7992fff0bad00a59b818544d5d837ae6173c915dd",
+    "src/beestack/security/posture.py": "3785fa2531d5e280670ec5f287a7f9d012b993640ee16d6f9a8a159d7340acf5",
     "src/beestack/security/url_policy.py": "b27eb9ed5ceb6f40b0849c6d306a450b4d46bef6f35bf6bf3fdb2b59ee269010",
     "src/beestack/source_audit.py": "058bd1f718ed2f363d94f17ebeabfb69798544cf70bc36deb1635056607b8ffb",
     "src/beestack/source_refresh.py": "75d9b9edf8ae03f73bcd619c9ea3cd98d37e0998b333d31f5635dd45edbc1a76",
