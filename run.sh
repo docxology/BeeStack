@@ -5,8 +5,8 @@ cd "$(dirname "$0")"
 PY="${PYTHON:-python3}"
 cmd="${1:-all}"
 case "$cmd" in
-  validate)   "$PY" scripts/render_manuscript.py --root . --validate-only ;;
-  manuscript) "$PY" scripts/render_manuscript.py --root . --check ;;
+  validate)   "$PY" scripts/standard_render_manuscript.py --root . --validate-only ;;
+  manuscript) "$PY" scripts/standard_render_manuscript.py --root . --check ;;
   api)        "$PY" scripts/build_api_docs.py --write ;;
   api-check)  "$PY" scripts/build_api_docs.py --check ;;
   version)    "$PY" scripts/check_versioning.py --root . ;;
@@ -15,7 +15,7 @@ case "$cmd" in
   all)
     "$PY" scripts/check_versioning.py --root .
     "$PY" scripts/build_api_docs.py --check
-    "$PY" scripts/render_manuscript.py --root . --validate-only
+    "$PY" scripts/standard_render_manuscript.py --root . --validate-only
     "$PY" scripts/check_compliance.py --root .
     ;;
   *) echo "unknown command: $cmd" >&2; exit 2 ;;

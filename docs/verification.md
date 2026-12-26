@@ -7,7 +7,7 @@ uv sync --locked --all-extras
 uv run --no-sync pytest --cov=src --cov-report=term-missing -q
 python scripts/check_versioning.py --root .
 python scripts/build_api_docs.py --check
-python scripts/render_manuscript.py --root . --validate-only
+python scripts/standard_render_manuscript.py --root . --validate-only
 python scripts/check_compliance.py --root .
 ```
 
@@ -15,7 +15,7 @@ python scripts/check_compliance.py --root .
 | --- | --- |
 | Repository tests | `uv run --no-sync pytest --cov=src --cov-report=term-missing -q` |
 | CI workflows | `.github/workflows/ci.yml` |
-| Manuscript sources | `python scripts/render_manuscript.py --root . --validate-only` (and render/check when applicable) |
+| Manuscript sources | `python scripts/standard_render_manuscript.py --root . --validate-only` (and render/check when applicable) |
 | API docs freshness | `python scripts/build_api_docs.py --check` |
 | Version consistency | `python scripts/check_versioning.py --root .` |
 | Standard conformance | `python scripts/check_compliance.py --root .` |

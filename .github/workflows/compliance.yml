@@ -21,7 +21,7 @@ jobs:
         run: |
           uv run --no-sync python scripts/check_versioning.py --root .
           uv run --no-sync python scripts/build_api_docs.py --check
-          uv run --no-sync python scripts/render_manuscript.py --root . --validate-only
+          uv run --no-sync python scripts/standard_render_manuscript.py --root . --validate-only
           uv run --no-sync python scripts/check_compliance.py --root .
       - name: Standard conformance tests
         run: uv run --no-sync pytest tests/test_repository_standard.py -q
