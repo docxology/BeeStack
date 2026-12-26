@@ -1,5 +1,7 @@
 # Changelog
 
+## [Unreleased]
+
 All notable changes to BeeStack are documented in this file.
 
 ## [2.0.0] — unreleased candidate

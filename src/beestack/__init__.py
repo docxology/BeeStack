@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+__version__ = "2.0.0"
+
 from typing import Any
 
 from ._public_exports import __all__, resolve_export

@@ -36,3 +36,7 @@ do not establish manuscript claim validity or biological validation; consult
 the recorded scope limits before reusing a citation.
 
 The [offline snapshot build](../template_snapshot.md) replays the retained variables and published figure sidecars with the pinned Template runner. Use the native renderer for release sealing.
+
+## Public-repository standard snapshot
+
+The numbered template-token sections remain the canonical hydration inputs for `scripts/z_generate_manuscript_variables.py`; `resolved/` is the hydrated snapshot listed in `config.yaml` for the docxology public-repository standard validator and renderer.
