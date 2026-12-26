@@ -9,3 +9,4 @@ authors:
 repository-code: "https://github.com/docxology/BeeStack"
 abstract: "Modular honeybee simulation scaffold in five typed layers — BeeBody (FlyBody locomotion), BeeBrain (odor and waggle-dance decoding), BeeMind (active inference policy selection), BeeSwarm (dance recruitment, pheromone fields, and scripted MuJoCo contact scenes), BeeNiche (comb, thermals, foraging) — with curated empirical datasets and pytest coverage gates."
 license: MIT
+version: "2.0.0"

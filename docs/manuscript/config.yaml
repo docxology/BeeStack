@@ -16,6 +16,7 @@ authors:
     corresponding: false
 
 publication:
+  release_status: "unreleased candidate"
   github_repository: "docxology/BeeStack"
   transmission_bookends:
     enabled: false
@@ -193,3 +194,23 @@ beestack:
     synthesis_validation_target: 0.9
     synthesis_artifact_coverage_target: 1.0
     synthesis_min_scholarship_refs: 7
+
+files:
+  - resolved/00_abstract.md
+  - resolved/01_scholarship_and_related_work.md
+  - resolved/02_claim_ledger.md
+  - resolved/03_materials_and_source_provenance.md
+  - resolved/04_evidence_typed_architecture.md
+  - resolved/05_methods_body_swarm.md
+  - resolved/06_methods_brain_mind.md
+  - resolved/07_methods_niche.md
+  - resolved/08_validation_and_figures.md
+  - resolved/09_empirical_results.md
+  - resolved/10_integrated_results.md
+  - resolved/11_research_synthesis.md
+  - resolved/12_discussion.md
+  - resolved/13_limitations.md
+  - resolved/14_roadmap.md
+  - resolved/15_reproducibility.md
+  - resolved/16_ethics_governance.md
+  - resolved/99_references.md

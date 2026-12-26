@@ -82,3 +82,12 @@ The API reference and validation criteria distinguish finite observed values fro
 null unavailable witnesses and actual zero. Configuration documents supported GIF
 FPS and Kenyon class fractions; indexed diagnostics are not curated manuscript
 evidence. Historical counts/PASS statements are not a new execution receipt.
+
+## Repository standard and navigation
+
+- [documentation-index.md](documentation-index.md) — complete index of repository and standard documents
+- [repository-standard.md](repository-standard.md) — docxology public-repository standard followed here
+- [verification.md](verification.md) — reproducible verification commands and scope
+- [guides/getting-started.md](guides/getting-started.md) · [guides/testing.md](guides/testing.md) · [guides/manuscript-rendering.md](guides/manuscript-rendering.md) · [guides/versioning-and-releases.md](guides/versioning-and-releases.md)
+- [manuscript/README.md](manuscript/README.md) — manuscript sources and build/validation notes
+- [api/README.md](api/README.md) — API reference index
