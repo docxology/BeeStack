@@ -12,7 +12,7 @@ project. Use it alongside the [project overview](../README.md) and the generated
 - [architecture.md](architecture.md): module boundaries, data flow, and stack layering.
 - [stack_contracts.md](stack_contracts.md): executable cross-layer contracts and rates.
 - [configuration.md](configuration.md): validated YAML knobs in `docs/manuscript/config.yaml`.
-- [api_reference.md](api_reference.md): public typed records and pure helper functions.
+- [api/README.md](api/README.md): layer API index; [api_reference.md](api_reference.md): public typed records and pure helper functions.
 - [generated_outputs.md](generated_outputs.md): where every major artifact is written.
 - [digital_twin_path.md](digital_twin_path.md): concrete path from the current scaffold to a full
   systems-biology colony and population-of-colonies digital twin.

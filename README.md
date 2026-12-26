@@ -391,7 +391,7 @@ Start with the [documentation index](docs/README.md), the [canonical manuscript]
 - `docs/beebrain_data_pipeline.md` for provenance, download, parse, analyze, and
   report flow.
 - `docs/data_acquisition_runbook.md` for operational data-fetch guidance.
-- `docs/api_reference.md` for the public typed records and functions.
+- `docs/api/README.md` for the layer API index and `docs/api_reference.md` for the public typed records and functions.
 - `docs/generated_outputs.md` for artifact paths.
 - `docs/baseline_readiness.md` for current readiness gates and tracked
   follow-ups.

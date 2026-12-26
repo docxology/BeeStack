@@ -1,7 +1,7 @@
 paper:
   title: "BeeStack: An Evidence-Typed Scaffold for Whole-Colony Honeybee Simulation"
   subtitle: "A Body–Brain–Mind–Swarm–Niche Substrate for Auditable Apis mellifera Modeling"
-  version: "2.0"
+  version: "2.0.0"
   date: "November 2026"
 
 authors:
