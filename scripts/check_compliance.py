@@ -16,10 +16,14 @@ from _docxology_standard.compliance import audit_fleet, audit_repo, format_markd
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     target = parser.add_mutually_exclusive_group(required=False)
-    target.add_argument("--root", type=Path, default=ROOT, help="repository root (default: this checkout)")
+    target.add_argument(
+        "--root", type=Path, default=ROOT, help="repository root (default: this checkout)"
+    )
     target.add_argument("--fleet", type=Path, help="directory containing repository checkouts")
     parser.add_argument("--json", action="store_true", dest="as_json")
-    parser.add_argument("--package", default=None, help="package name under src/ (auto-detected when omitted)")
+    parser.add_argument(
+        "--package", default=None, help="package name under src/ (auto-detected when omitted)"
+    )
     args = parser.parse_args(argv)
 
     if args.fleet:
@@ -28,7 +32,9 @@ def main(argv: list[str] | None = None) -> int:
             print(json_dump(reports))
         else:
             failed = [report["repo"] for report in reports if not report["ok"]]
-            print(f"Audited {len(reports)} repositories: {len(reports) - len(failed)} passing, {len(failed)} failing.")
+            print(
+                f"Audited {len(reports)} repositories: {len(reports) - len(failed)} passing, {len(failed)} failing."
+            )
             for repo in failed:
                 print(f"  FAIL {repo}")
         return 0 if all(report["ok"] for report in reports) else 1

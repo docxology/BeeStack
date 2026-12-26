@@ -108,7 +108,11 @@ def check_versioning(root: Path, package: str | None = None) -> dict[str, object
     root = Path(root).resolve()
     checks: list[dict[str, str]] = []
     recorded = pyproject_version(root)
-    checks.append(_check("versioning.pyproject", "required", bool(recorded), f"pyproject version: {recorded!r}"))
+    checks.append(
+        _check(
+            "versioning.pyproject", "required", bool(recorded), f"pyproject version: {recorded!r}"
+        )
+    )
     checks.append(
         _check(
             "versioning.format",
@@ -129,13 +133,21 @@ def check_versioning(root: Path, package: str | None = None) -> dict[str, object
             )
         )
     else:
-        checks.append(_check("versioning.package", "recommended", False, "no src/<package>/__init__.py found"))
+        checks.append(
+            _check("versioning.package", "recommended", False, "no src/<package>/__init__.py found")
+        )
 
     cited = citation_version(root)
-    checks.append(_check("versioning.citation", "required", cited == recorded, f"CITATION.cff version: {cited!r}"))
+    checks.append(
+        _check(
+            "versioning.citation", "required", cited == recorded, f"CITATION.cff version: {cited!r}"
+        )
+    )
     fields = citation_fields(root)
     for key, present in fields.items():
-        checks.append(_check(f"versioning.citation.{key}", "required", present, f"CITATION.cff field {key!r}"))
+        checks.append(
+            _check(f"versioning.citation.{key}", "required", present, f"CITATION.cff field {key!r}")
+        )
 
     versions = changelog_versions(root)
     newest = versions[0] if versions else None
@@ -147,7 +159,11 @@ def check_versioning(root: Path, package: str | None = None) -> dict[str, object
             f"newest CHANGELOG release {newest!r} vs pyproject {recorded!r}",
         )
     )
-    changelog_text = (root / "CHANGELOG.md").read_text(encoding="utf-8") if (root / "CHANGELOG.md").is_file() else ""
+    changelog_text = (
+        (root / "CHANGELOG.md").read_text(encoding="utf-8")
+        if (root / "CHANGELOG.md").is_file()
+        else ""
+    )
     checks.append(
         _check(
             "versioning.changelog.unreleased",

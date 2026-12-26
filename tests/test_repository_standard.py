@@ -8,10 +8,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_required_standard_docs_exist() -> None:
     for rel in (
-        "docs/README.md", "docs/documentation-index.md", "docs/repository-standard.md",
-        "docs/verification.md", "docs/manuscript/README.md", "docs/manuscript/config.yaml",
-        "docs/manuscript/references.bib", "docs/api/README.md", "docs/api/index.md",
-        "CONTRIBUTING.md", "CHANGELOG.md", "CITATION.cff",
+        "docs/README.md",
+        "docs/documentation-index.md",
+        "docs/repository-standard.md",
+        "docs/verification.md",
+        "docs/manuscript/README.md",
+        "docs/manuscript/config.yaml",
+        "docs/manuscript/references.bib",
+        "docs/api/README.md",
+        "docs/api/index.md",
+        "CONTRIBUTING.md",
+        "CHANGELOG.md",
+        "CITATION.cff",
     ):
         assert (ROOT / rel).is_file() and (ROOT / rel).stat().st_size > 0, rel
 

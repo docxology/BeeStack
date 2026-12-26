@@ -88,9 +88,21 @@ def validate_manuscript(root: Path) -> list[dict[str, str]]:
     checks: list[dict[str, str]] = []
     checks.append(_check("manuscript.dir", "required", base.is_dir(), str(MANUSCRIPT_DIR)))
     config_path = base / "config.yaml"
-    checks.append(_check("manuscript.config", "required", config_path.is_file(), str(MANUSCRIPT_DIR / "config.yaml")))
     checks.append(
-        _check("manuscript.readme", "required", (base / "README.md").is_file(), str(MANUSCRIPT_DIR / "README.md"))
+        _check(
+            "manuscript.config",
+            "required",
+            config_path.is_file(),
+            str(MANUSCRIPT_DIR / "config.yaml"),
+        )
+    )
+    checks.append(
+        _check(
+            "manuscript.readme",
+            "required",
+            (base / "README.md").is_file(),
+            str(MANUSCRIPT_DIR / "README.md"),
+        )
     )
     bib = base / "references.bib"
     checks.append(
@@ -106,14 +118,25 @@ def validate_manuscript(root: Path) -> list[dict[str, str]]:
     try:
         config = load_config(root)
     except (OSError, ValueError, yaml.YAMLError) as error:
-        checks.append(_check("manuscript.config.parse", "required", False, f"cannot parse config.yaml: {error}"))
+        checks.append(
+            _check(
+                "manuscript.config.parse", "required", False, f"cannot parse config.yaml: {error}"
+            )
+        )
         return checks
 
     paper = config.get("paper")
     paper = paper if isinstance(paper, dict) else {}
     title = paper.get("title")
     paper_version = paper.get("version")
-    checks.append(_check("manuscript.title", "required", isinstance(title, str) and bool(title.strip()), repr(title)))
+    checks.append(
+        _check(
+            "manuscript.title",
+            "required",
+            isinstance(title, str) and bool(title.strip()),
+            repr(title),
+        )
+    )
     checks.append(
         _check(
             "manuscript.version",
@@ -126,9 +149,19 @@ def validate_manuscript(root: Path) -> list[dict[str, str]]:
     authors_ok = (
         isinstance(authors, list)
         and len(authors) > 0
-        and all(isinstance(a, dict) and (a.get("name") or a.get("family-names") or a.get("family")) for a in authors)
+        and all(
+            isinstance(a, dict) and (a.get("name") or a.get("family-names") or a.get("family"))
+            for a in authors
+        )
     )
-    checks.append(_check("manuscript.authors", "required", authors_ok, f"{len(authors) if isinstance(authors, list) else 0} author(s)"))
+    checks.append(
+        _check(
+            "manuscript.authors",
+            "required",
+            authors_ok,
+            f"{len(authors) if isinstance(authors, list) else 0} author(s)",
+        )
+    )
     publication = config.get("publication")
     checks.append(
         _check(
@@ -140,7 +173,14 @@ def validate_manuscript(root: Path) -> list[dict[str, str]]:
     )
 
     names, errors = _listed_files(root, config)
-    checks.append(_check("manuscript.files", "required", not errors and bool(names), "; ".join(errors) or f"{len(names)} sections"))
+    checks.append(
+        _check(
+            "manuscript.files",
+            "required",
+            not errors and bool(names),
+            "; ".join(errors) or f"{len(names)} sections",
+        )
+    )
     missing: list[str] = []
     placeholders: list[str] = []
     for name in names:
@@ -151,9 +191,21 @@ def validate_manuscript(root: Path) -> list[dict[str, str]]:
         text = candidate.read_text(encoding="utf-8", errors="replace")
         if _PLACEHOLDER.search(text):
             placeholders.append(name)
-    checks.append(_check("manuscript.files.exist", "required", not missing, ", ".join(missing) or "all present and non-empty"))
     checks.append(
-        _check("manuscript.placeholders", "required", not placeholders, ", ".join(placeholders) or "no unresolved placeholders")
+        _check(
+            "manuscript.files.exist",
+            "required",
+            not missing,
+            ", ".join(missing) or "all present and non-empty",
+        )
+    )
+    checks.append(
+        _check(
+            "manuscript.placeholders",
+            "required",
+            not placeholders,
+            ", ".join(placeholders) or "no unresolved placeholders",
+        )
     )
     checks.append(
         _check(
@@ -203,7 +255,7 @@ def _fallback_html(markdown: str, title: str) -> str:
     if in_list:
         body.append("</ul>")
     return (
-        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
+        '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         f"<title>{html.escape(title)}</title>\n"
         "<style>body{max-width:52rem;margin:2rem auto;padding:0 1.25rem;font:16px/1.55 system-ui,sans-serif;}"
         "code,pre{font-family:ui-monospace,monospace;}</style>\n</head>\n<body>\n"
@@ -213,9 +265,13 @@ def _fallback_html(markdown: str, title: str) -> str:
 
 
 def _run_checked(command: list[str], *, cwd: Path, env: dict[str, str]) -> None:
-    completed = subprocess.run(command, cwd=cwd, env=env, capture_output=True, text=True, check=False)
+    completed = subprocess.run(
+        command, cwd=cwd, env=env, capture_output=True, text=True, check=False
+    )
     if completed.returncode != 0:
-        raise RuntimeError(f"command failed ({completed.returncode}): {' '.join(command)}\n{completed.stderr[-2000:]}")
+        raise RuntimeError(
+            f"command failed ({completed.returncode}): {' '.join(command)}\n{completed.stderr[-2000:]}"
+        )
 
 
 def render_manuscript(
@@ -239,7 +295,9 @@ def render_manuscript(
 
     out = (Path(output_dir) if output_dir else root / DEFAULT_OUTPUT_DIR).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    combined = "\n\n".join((base / name).read_text(encoding="utf-8").strip() for name in names) + "\n"
+    combined = (
+        "\n\n".join((base / name).read_text(encoding="utf-8").strip() for name in names) + "\n"
+    )
     combined_path = out / "_combined_manuscript.md"
     combined_path.write_text(combined, encoding="utf-8")
 
@@ -262,7 +320,19 @@ def render_manuscript(
                 encoding="utf-8",
             )
             _run_checked(
-                [pandoc, str(combined_path), "-f", "markdown", "-t", "html5", "--standalone", "-H", str(header_path), "-o", str(html_path)],
+                [
+                    pandoc,
+                    str(combined_path),
+                    "-f",
+                    "markdown",
+                    "-t",
+                    "html5",
+                    "--standalone",
+                    "-H",
+                    str(header_path),
+                    "-o",
+                    str(html_path),
+                ],
                 cwd=out,
                 env=env,
             )
@@ -313,7 +383,9 @@ def render_manuscript(
         "renderers": renderers,
         "skipped": skipped,
     }
-    (out / "render_manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (out / "render_manifest.json").write_text(
+        json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     return manifest
 
 
@@ -324,18 +396,49 @@ def check_manuscript(root: Path, output_dir: Path | None = None) -> list[dict[st
     out = (Path(output_dir) if output_dir else root / DEFAULT_OUTPUT_DIR).resolve()
     manifest_path = out / "render_manifest.json"
     if not manifest_path.is_file():
-        checks.append(_check("manuscript.render.manifest", "required", False, f"missing {manifest_path} (render first)"))
+        checks.append(
+            _check(
+                "manuscript.render.manifest",
+                "required",
+                False,
+                f"missing {manifest_path} (render first)",
+            )
+        )
         return checks
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as error:
-        checks.append(_check("manuscript.render.manifest", "required", False, f"invalid manifest: {error}"))
+        checks.append(
+            _check("manuscript.render.manifest", "required", False, f"invalid manifest: {error}")
+        )
         return checks
     base = manuscript_dir(root)
     sources = manifest.get("sources") or {}
-    stale = [name for name, digest in sources.items() if not (base / name).is_file() or _sha256(base / name) != digest]
-    checks.append(_check("manuscript.render.sources", "required", not stale, ", ".join(stale) or "sources match manifest"))
+    stale = [
+        name
+        for name, digest in sources.items()
+        if not (base / name).is_file() or _sha256(base / name) != digest
+    ]
+    checks.append(
+        _check(
+            "manuscript.render.sources",
+            "required",
+            not stale,
+            ", ".join(stale) or "sources match manifest",
+        )
+    )
     outputs = manifest.get("outputs") or {}
-    bad = [name for name, digest in outputs.items() if not (out / name).is_file() or _sha256(out / name) != digest]
-    checks.append(_check("manuscript.render.outputs", "required", not bad, ", ".join(bad) or "outputs match manifest"))
+    bad = [
+        name
+        for name, digest in outputs.items()
+        if not (out / name).is_file() or _sha256(out / name) != digest
+    ]
+    checks.append(
+        _check(
+            "manuscript.render.outputs",
+            "required",
+            not bad,
+            ", ".join(bad) or "outputs match manifest",
+        )
+    )
     return checks
