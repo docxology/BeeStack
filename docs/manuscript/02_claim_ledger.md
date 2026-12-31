@@ -63,7 +63,7 @@ public contracts remain satisfied.
 
 [@fig:first_principles_claim_audit] summarizes how registered reports and contracts map to claim tiers.
 
-![First-principles claim audit separating hard evidence constraints, replaceable implementation choices, and blocked digital-twin claims. Generated from figure registry, source audit, and generated project contracts using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not add evidence beyond registered reports or make blocked claims current.](../figures/beestack_first_principles_claim_audit.png){#fig:first_principles_claim_audit}
+![First-principles claim audit separating hard evidence constraints, replaceable implementation choices, and blocked digital-twin claims. Generated from figure registry, source audit, and generated project contracts using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not add evidence beyond registered reports or make blocked claims current.](../../output/figures/beestack_first_principles_claim_audit.png){#fig:first_principles_claim_audit}
 
 This boundary keeps the scope falsifiable. If a future BeeBrain backend
 adds spiking AL-MB-CX dynamics, the hard requirement is not "keep the old

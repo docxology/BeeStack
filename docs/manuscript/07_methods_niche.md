@@ -94,7 +94,7 @@ without breaking BeeStack's internal contracts.
 
 [@fig:niche_adapter_map] maps BeeNiche adapter schemas to niche and external-engine anchors.
 
-![Final comb fraction and maximum absolute thermal error from supplied reduced records, beside conceptual NicheAdapterSummary field groups. No adapter payload is supplied to this figure. Generated from source refresh ledger, niche methods records, simulation records, and adapter notes using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not validate full ecology, real-time hive control, or thermodynamic colony dynamics.](../figures/beeniche_adapter_niche_map.png){#fig:niche_adapter_map}
+![Final comb fraction and maximum absolute thermal error from supplied reduced records, beside conceptual NicheAdapterSummary field groups. No adapter payload is supplied to this figure. Generated from source refresh ledger, niche methods records, simulation records, and adapter notes using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not validate full ecology, real-time hive control, or thermodynamic colony dynamics.](../../output/figures/beeniche_adapter_niche_map.png){#fig:niche_adapter_map}
 
 ## Comb and thermal methods panel
 
@@ -107,7 +107,7 @@ claims are anchored to *quantitative traces* rather than to prose alone.
 
 [@fig:niche_methods_comb_thermal] plots comb occupancy and brood-thermal diagnostics.
 
-![BeeNiche methods panel showing comb occupancy, brood thermal error, foraging-radius context, and configured niche-kernel self-tests. Generated from MethodsAnalysisReport and simulation records using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not support a full ecology or hive thermodynamics engine.](../figures/methods/beeniche_methods_comb_thermal.png){#fig:niche_methods_comb_thermal}
+![BeeNiche methods panel showing comb occupancy, brood thermal error, foraging-radius context, and configured niche-kernel self-tests. Generated from MethodsAnalysisReport and simulation records using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not support a full ecology or hive thermodynamics engine.](../../output/figures/methods/beeniche_methods_comb_thermal.png){#fig:niche_methods_comb_thermal}
 
 ## Ecology and runtime-coupling gaps
 

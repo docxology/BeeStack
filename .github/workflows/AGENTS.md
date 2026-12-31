@@ -9,6 +9,10 @@ Keep bounded temporary-project regression inputs separate from the full installe
 CLI production gate. Native-runtime diagnostics must not skip tests, relax
 coverage, replace physics, or silently extend the job's hard bound.
 
+Produce and check the retained reader before signposting the generated
+directories and auditing the output references. Preserve the native PDF
+bootstrap and final publication gates.
+
 Keep native-tool APT sources job-local and per-command. Preserve Ubuntu archive
 signature verification, the runner's codename, and every required package; never
 rewrite host source configuration or turn off authentication to repair transport.

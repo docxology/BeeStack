@@ -21,7 +21,7 @@ are preserved even when a DOI resolves successfully.
 
 [@fig:scholarship_evidence_matrix] links scholarship anchors to verification status and manuscript targets; see also [@sec:materials].
 
-![Scholarship evidence matrix mapping directly verified sources to manuscript sections, figure targets, DOI-bearing source records, and claim tiers. Generated from source refresh ledger, bibliography, source audit, and figure registry using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not replace direct DOI/source verification or add empirical data.](../figures/beestack_scholarship_evidence_matrix.png){#fig:scholarship_evidence_matrix}
+![Scholarship evidence matrix mapping directly verified sources to manuscript sections, figure targets, DOI-bearing source records, and claim tiers. Generated from source refresh ledger, bibliography, source audit, and figure registry using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not replace direct DOI/source verification or add empirical data.](../../output/figures/beestack_scholarship_evidence_matrix.png){#fig:scholarship_evidence_matrix}
 
 ## Scholarship, method, and validation source tiers
 

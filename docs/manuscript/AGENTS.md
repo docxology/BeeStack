@@ -56,3 +56,7 @@
 - Render the combined PDF inside BeeStack with
   `uv run python scripts/render_manuscript.py` after hydration. Follow the root README's
   bootstrap/audit/final-seal order; inspect the actual rendered pages before release.
+
+Keep canonical image links relative to both the source and hydrated location
+using `../../output/figures/`. Preserve the historical image paths in
+`resolved/` and the corresponding immutable assets in `figures/`.

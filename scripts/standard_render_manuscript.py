@@ -1,64 +1,120 @@
 #!/usr/bin/env python3
-"""Validate and render docs/manuscript/ to Markdown, HTML, and (when available) PDF."""
+"""Validate or render BeeStack's historical reader with its original edition identity."""
 
 from __future__ import annotations
 
 import argparse
-import sys
+import hashlib
+import json
+import os
+import subprocess
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-
-from _docxology_standard.manuscript import (  # noqa: E402
+from _docxology_standard.manuscript import (
+    RENDER_SCHEMA,
+    SOURCE_DATE_EPOCH,
     check_manuscript,
-    render_manuscript,
+    load_config,
+    manuscript_dir,
     validate_manuscript,
 )
+from beestack.retained_reader import prepare_reader, verify_reader
+
+ROOT = Path(__file__).resolve().parents[1]
+FILTER = Path(__file__).resolve().with_name("manuscript_crossrefs.lua")
 
 
 def _print(checks: list[dict[str, str]]) -> int:
     failed = 0
     for item in checks:
-        mark = {"pass": "PASS", "fail": "FAIL", "warn": "WARN"}.get(
-            item["status"], item["status"].upper()
+        print(f"[{item['status'].upper()}] {item['check']}: {item['detail']}")
+        failed += item["status"] == "fail"
+    return int(bool(failed))
+
+
+def _render(out: Path, base: Path, text: str, metadata: dict, formats: list[str]) -> None:
+    if not formats or set(formats) - {"md", "html", "pdf"}:
+        raise ValueError("Choose md, html or pdf")
+    out.mkdir(parents=True, exist_ok=True)
+    source = out / "_combined_manuscript.md"
+    source.write_text(text, encoding="utf-8")
+    files = [source]
+    renderers = {"md": "builtin-concat"}
+    for fmt in ("html", "pdf"):
+        if fmt not in formats:
+            continue
+        target = out / f"manuscript.{fmt}"
+        if fmt == "html":
+            supported = subprocess.check_output(["pandoc", "--help"], text=True)
+            math = "--math-method=mathml" if "--math-method" in supported else "--mathml"
+            options = ["--to=html5", math]
+        else:
+            options = ["--pdf-engine=xelatex", "-V", "geometry:margin=1in", "-V", "fontsize=11pt"]
+        subprocess.run(
+            [
+                "pandoc",
+                source.name,
+                "--standalone",
+                "--from=markdown",
+                f"--lua-filter={FILTER}",
+                "--citeproc",
+                "--fail-if-warnings",
+                f"--bibliography={base / 'references.bib'}",
+                "--metadata",
+                f"title={metadata['title']}",
+                *options,
+                "-o",
+                target.name,
+            ],
+            cwd=out,
+            env={**os.environ, "SOURCE_DATE_EPOCH": SOURCE_DATE_EPOCH},
+            check=True,
         )
-        if item["status"] == "fail":
-            failed += 1
-        print(f"[{mark}] {item['check']}: {item['detail']}")
-    return 1 if failed else 0
+        renderers[fmt] = "pandoc+lua+citeproc" + ("+xelatex" if fmt == "pdf" else "")
+        files.append(target)
+    manifest = {
+        "schema": RENDER_SCHEMA,
+        **metadata,
+        "formats": formats,
+        "renderers": renderers,
+        "outputs": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
+        "skipped": [],
+    }
+    verify_reader(manifest, metadata, text, out)
+    (out / "render_manifest.json").write_text(
+        json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--output-dir", type=Path, default=None)
-    parser.add_argument(
-        "--formats", default="md,html,pdf", help="comma-separated subset of md,html,pdf"
-    )
-    parser.add_argument(
-        "--check", action="store_true", help="validate and verify existing render manifest"
-    )
+    parser.add_argument("--formats", default="md,html,pdf")
+    parser.add_argument("--check", action="store_true", help="verify the existing reader")
     parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args(argv)
-
-    if args.validate_only:
-        return _print(validate_manuscript(args.root))
-    if args.check:
-        return _print(check_manuscript(args.root, args.output_dir))
-
-    formats = tuple(item.strip() for item in args.formats.split(",") if item.strip())
+    root = args.root.resolve()
+    out = (args.output_dir or root / "output/reader").resolve()
     try:
-        manifest = render_manuscript(args.root, args.output_dir, formats=formats)
-    except (ValueError, RuntimeError) as error:
-        print(f"manuscript render failed: {error}", file=sys.stderr)
-        return 2
-    outputs = manifest["outputs"]
-    print(f"rendered {manifest['title']} v{manifest['version']} -> {manifest['formats']}")
-    for name, digest in sorted(outputs.items()):  # type: ignore[union-attr]
-        print(f"  {name}: {digest}")
-    if manifest.get("skipped"):
-        print(f"  skipped: {', '.join(manifest['skipped'])}")  # type: ignore[arg-type]
+        if _print(validate_manuscript(root)):
+            return 1
+        base = manuscript_dir(root)
+        text, metadata = prepare_reader(base, load_config(root), out, FILTER)
+        if args.validate_only:
+            return 0
+        if not args.check:
+            _render(
+                out, base, text, metadata, [f.strip() for f in args.formats.split(",") if f.strip()]
+            )
+        if _print(check_manuscript(root, out)):
+            return 1
+        manifest = json.loads((out / "render_manifest.json").read_text(encoding="utf-8"))
+        verify_reader(manifest, metadata, text, out)
+        print(f"Verified retained manuscript {metadata['version']} for {manifest['formats']}")
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
+        print(f"Retained manuscript error: {error}")
+        return 1
     return 0
 
 

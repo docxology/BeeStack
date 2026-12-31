@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "beestack"
-version = "2.0.0"
+version = "2026.12.31"
 description = "Offline evidence-typed honeybee research across Body, Brain, Mind, Swarm and Niche"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -31,6 +31,9 @@ dependencies = [
     "scipy>=1.12.0",
     "pypdf>=5.0.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/docxology/BeeStack"
 
 [project.optional-dependencies]
 dev = [

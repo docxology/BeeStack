@@ -46,3 +46,7 @@ Thin-orchestrator contract:
 | `verify_generated_reports.py` | `beestack.generated_report_audit.audit_generated_reports` | `output/reports/generated_report_audit.json`, `output/reports/publication_readiness.json` |
 | `write_source_refresh_ledger.py` | `beestack.pipeline.write_source_refresh_ledger_outputs` | `output/llm/source_refresh_ledger.json`, `output/data/external_dataset_registry.json` |
 | `z_generate_manuscript_variables.py` | `beestack.manuscript_variables.generate_variables` | `output/data/manuscript_variables.json`, `output/manuscript/` |
+
+Keep retained reader identity and reference checks in the project adapter
+and `beestack.retained_reader`. Preserve the vendored standard validator
+and use the existing `manuscript_crossrefs.lua` filter before citeproc.

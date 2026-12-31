@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__version__ = "2.0.0"
+__version__ = "2026.12.31"
 
 from typing import Any
 

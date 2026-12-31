@@ -46,7 +46,7 @@ manuscript:
   root: docs/manuscript
   config: docs/manuscript/config.yaml
   bibliography: docs/manuscript/references.bib
-  render_manifest: output/manuscript/render_manifest.json
+  render_manifest: output/reader/render_manifest.json
 
 versioning:
   scheme: semver-or-calver

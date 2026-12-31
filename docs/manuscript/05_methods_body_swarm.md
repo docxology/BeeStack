@@ -56,9 +56,9 @@ tripod-pattern action policy; these frames do not classify a realized tripod gai
 Each contact sheet witnesses its GIF under `output/animations/`; the sidecar
 records backend, frame count, and verification scores.
 
-![Sampled FlyBody walk_imitation frames on the generated apis_mellifera_worker MJCF document rendered body and wing morphology cues, not a gait classification or image-overlap measurement. Generated from animation manifest, bee visual verification, and apis_mellifera_worker MJCF using FlyBody/MuJoCo. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not classify tripod gait, measure silhouette overlap, calibrate walking biomechanics, or prove field-scale locomotion.](../figures/renders/beebody_flybody_morphology_contact_sheet.png){#fig:beebody_flybody_morphology width=98%}
+![Sampled FlyBody walk_imitation frames on the generated apis_mellifera_worker MJCF document rendered body and wing morphology cues, not a gait classification or image-overlap measurement. Generated from animation manifest, bee visual verification, and apis_mellifera_worker MJCF using FlyBody/MuJoCo. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not classify tripod gait, measure silhouette overlap, calibrate walking biomechanics, or prove field-scale locomotion.](../../output/figures/renders/beebody_flybody_morphology_contact_sheet.png){#fig:beebody_flybody_morphology width=98%}
 
-![Sampled FlightImitationWBPG and WingBeatPatternGenerator frames on the honeybee MJCF document forewing/hindwing surfaces and flight-task posture. Generated from animation manifest, bee visual verification, and apis_mellifera_worker MJCF using FlyBody/MuJoCo. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not calibrate honeybee aerodynamics or hovering power against measured loads.](../figures/renders/beebody_flybody_flight_contact_sheet.png){#fig:beebody_flybody_flight width=98%}
+![Sampled FlightImitationWBPG and WingBeatPatternGenerator frames on the honeybee MJCF document forewing/hindwing surfaces and flight-task posture. Generated from animation manifest, bee visual verification, and apis_mellifera_worker MJCF using FlyBody/MuJoCo. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not calibrate honeybee aerodynamics or hovering power against measured loads.](../../output/figures/renders/beebody_flybody_flight_contact_sheet.png){#fig:beebody_flybody_flight width=98%}
 
 The methods layer now also records a conservative honeybee calibration
 scorecard. The current morphology score is
@@ -102,7 +102,7 @@ with foot-strike load and resting metabolic rate is a floor. The integrated run 
 [@fig:body_motion_power_phase] links the COM-speed proxy and wing-power
 trace to a speed-versus-power phase portrait colored by simulation step.
 
-![Separate COM-speed and wing-power traces with a speed-versus-power trajectory from the reduced BeeBody energetics kernel. Generated from output/data/simulation_records.json and methods analysis using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not validate measured honeybee metabolic rates or aerodynamic coefficients.](../figures/beebody_motion_power_phase.png){#fig:body_motion_power_phase}
+![Separate COM-speed and wing-power traces with a speed-versus-power trajectory from the reduced BeeBody energetics kernel. Generated from output/data/simulation_records.json and methods analysis using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not validate measured honeybee metabolic rates or aerodynamic coefficients.](../../output/figures/beebody_motion_power_phase.png){#fig:body_motion_power_phase}
 
 ## Reduced Body telemetry dashboard
 
@@ -114,7 +114,7 @@ frequency, and morphology cues in
 
 [@fig:body_methods_dashboard] plots the Body telemetry witness panel.
 
-![BeeBody methods dashboard showing reduced telemetry, energy, wing-power, and morphology cues beside the FlyBody-backed fidelity boundary. Generated from MethodsAnalysisReport and simulation records using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not calibrate honeybee biomechanics or aerodynamics.](../figures/methods/beebody_methods_telemetry_dashboard.png){#fig:body_methods_dashboard}
+![BeeBody methods dashboard showing reduced telemetry, energy, wing-power, and morphology cues beside the FlyBody-backed fidelity boundary. Generated from MethodsAnalysisReport and simulation records using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not calibrate honeybee biomechanics or aerodynamics.](../../output/figures/methods/beebody_methods_telemetry_dashboard.png){#fig:body_methods_dashboard}
 
 ## Uncalibrated BeeBody biomechanics
 
@@ -142,7 +142,7 @@ fit recruitment residuals against external colony traces.
 
 [@fig:body_swarm_micro_macro] maps the micro-to-macro calibration boundary across body, swarm, and colony anchors.
 
-![Independent scene interfaces, scholarly anchors, and supplied reduced-run means, separated from the unmet requirements for micro-to-colony calibration. No scene payload or empirical track is supplied to this figure. Generated from simulation records, separate scene-interface contract, and scholarly anchors using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not calibrate colony-scale recruitment or make small-scene contacts a population model.](../figures/beebody_beeswarm_micro_macro_calibration.png){#fig:body_swarm_micro_macro}
+![Independent scene interfaces, scholarly anchors, and supplied reduced-run means, separated from the unmet requirements for micro-to-colony calibration. No scene payload or empirical track is supplied to this figure. Generated from simulation records, separate scene-interface contract, and scholarly anchors using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not calibrate colony-scale recruitment or make small-scene contacts a population model.](../../output/figures/beebody_beeswarm_micro_macro_calibration.png){#fig:body_swarm_micro_macro}
 
 ## BeeSwarm reduced communication kernel
 
@@ -201,17 +201,17 @@ contacts, and the long phase-aware rollout referenced in
 [@fig:beeswarm_10_beebody_collision] shows bee-bee contact structure in the
 ten-model collision scene.
 
-![Sampled frames from a scripted-pose MuJoCo scene with ten prefixed BeeBody MJCF copies, recording contact pairs and collision-proxy distances. Generated from animation manifest, flybody_scenes/collision contact report, and scene XML using FlyBody/MuJoCo. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not validate colony-scale collision dynamics or integrated flight physics.](../figures/renders/beeswarm_10_beebody_collision_contact_sheet.png){#fig:beeswarm_10_beebody_collision width=98%}
+![Sampled frames from a scripted-pose MuJoCo scene with ten prefixed BeeBody MJCF copies, recording contact pairs and collision-proxy distances. Generated from animation manifest, flybody_scenes/collision contact report, and scene XML using FlyBody/MuJoCo. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not validate colony-scale collision dynamics or integrated flight physics.](../../output/figures/renders/beeswarm_10_beebody_collision_contact_sheet.png){#fig:beeswarm_10_beebody_collision width=98%}
 
 [@fig:beeswarm_waggle_dance_configured] shows the configured dancer and
 follower BeeBody models on the comb floor.
 
-![Sampled frames from a scripted-pose MuJoCo waggle scene with one dancer and follower BeeBody models on a comb floor, with contacts recorded. Generated from animation manifest, flybody_scenes/waggle contact report, and decoded dance settings using FlyBody/MuJoCo. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not validate recruitment outcomes against field colony traces.](../figures/renders/beeswarm_waggle_dance_configured_contact_sheet.png){#fig:beeswarm_waggle_dance_configured width=98%}
+![Sampled frames from a scripted-pose MuJoCo waggle scene with one dancer and follower BeeBody models on a comb floor, with contacts recorded. Generated from animation manifest, flybody_scenes/waggle contact report, and decoded dance settings using FlyBody/MuJoCo. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not validate recruitment outcomes against field colony traces.](../../output/figures/renders/beeswarm_waggle_dance_configured_contact_sheet.png){#fig:beeswarm_waggle_dance_configured width=98%}
 
 [@fig:beeswarm_waggle_dance_long] samples the long waggle rollout with
 follower-orientation diagnostics across the full dance.
 
-![Sampled frames from the long scripted-pose waggle scenario with configured dance phases, follower-orientation diagnostics, and contact-graph evidence. Generated from animation manifest, flybody_scenes/waggle_long contact report, and follower-orientation diagnostics using FlyBody/MuJoCo. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not prove colony-scale dance-language use or calibrated follower kinematics.](../figures/renders/beeswarm_waggle_dance_long_contact_sheet.png){#fig:beeswarm_waggle_dance_long width=98%}
+![Sampled frames from the long scripted-pose waggle scenario with configured dance phases, follower-orientation diagnostics, and contact-graph evidence. Generated from animation manifest, flybody_scenes/waggle_long contact report, and follower-orientation diagnostics using FlyBody/MuJoCo. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not prove colony-scale dance-language use or calibrated follower kinematics.](../../output/figures/renders/beeswarm_waggle_dance_long_contact_sheet.png){#fig:beeswarm_waggle_dance_long width=98%}
 
 ## Recruitment diagnostics and methods panel
 
@@ -227,7 +227,7 @@ BEEHAVE-scale colony dynamics or field recruitment validation.
 
 [@fig:swarm_methods_contact] summarizes contact and recruitment diagnostics from the methods-analysis pass.
 
-![Native report metrics separating scripted-pose small-scene contact evidence from reduced recruitment and adapter-compatible summaries. Generated from MethodsAnalysisReport, animation manifest, and simulation records using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not validate colony-scale recruitment dynamics.](../figures/methods/beeswarm_methods_contact_recruitment.png){#fig:swarm_methods_contact}
+![Native report metrics separating scripted-pose small-scene contact evidence from reduced recruitment and adapter-compatible summaries. Generated from MethodsAnalysisReport, animation manifest, and simulation records using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not validate colony-scale recruitment dynamics.](../../output/figures/methods/beeswarm_methods_contact_recruitment.png){#fig:swarm_methods_contact}
 
 ## Small-scene contact evidence versus colony dynamics
 

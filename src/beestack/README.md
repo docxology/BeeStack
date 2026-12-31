@@ -22,3 +22,7 @@ relative to the published report in `output/reports/`.
 `config.py` includes typed `flybody`, `empirical`, `visualization`, and
 `research` sections so scripts can vary runtime fidelity and outputs without
 editing module code.
+
+`retained_reader.py` verifies the retained publication inventory and
+reference targets. It reads the historical edition separately from current
+development metadata and does not run an analysis.
