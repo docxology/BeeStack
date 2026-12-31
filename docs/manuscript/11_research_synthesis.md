@@ -23,19 +23,19 @@ topology; sidecars state the unsupported inferences.
 
 [@fig:research_scorecard] separates configured self-test fractions from native inventory counts.
 
-![Configured self-test fractions and native metric, evidence, gap, and filename-associated artifact counts by module, without normalization or a composite score. Generated from ResearchSuiteReport scorecards and visual inventory using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not support biological predictive validity.](../figures/research/research_module_scorecard_heatmap.png){#fig:research_scorecard}
+![Configured self-test fractions and native metric, evidence, gap, and filename-associated artifact counts by module, without normalization or a composite score. Generated from ResearchSuiteReport scorecards and visual inventory using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not support biological predictive validity.](../../output/figures/research/research_module_scorecard_heatmap.png){#fig:research_scorecard}
 
 [@fig:research_sweeps] plots deterministic sensitivity sweeps.
 
-![Deterministic sensitivity-sweep panel showing reduced-kernel response under controlled one-parameter perturbations. Generated from ResearchSuiteReport sensitivity sweeps using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not replace Bayesian calibration or external scenario validation.](../figures/research/research_sensitivity_sweeps.png){#fig:research_sweeps}
+![Deterministic sensitivity-sweep panel showing reduced-kernel response under controlled one-parameter perturbations. Generated from ResearchSuiteReport sensitivity sweeps using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not replace Bayesian calibration or external scenario validation.](../../output/figures/research/research_sensitivity_sweeps.png){#fig:research_sweeps}
 
 [@fig:research_network] summarizes reported evidence, gaps, and fidelity in a table.
 
-![Reported module evidence and gap counts beside declared fidelity. The companion retains all source rows; no measured network topology is inferred. Generated from ResearchSuiteReport evidence records using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not make empirical coverage complete.](../figures/research/research_fidelity_evidence_network.png){#fig:research_network}
+![Reported module evidence and gap counts beside declared fidelity. The companion retains all source rows; no measured network topology is inferred. Generated from ResearchSuiteReport evidence records using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not make empirical coverage complete.](../../output/figures/research/research_fidelity_evidence_network.png){#fig:research_network}
 
 [@fig:research_evidence_detail] retains all scorecard evidence/gap text and empirical source rows with availability and integration targets.
 
-![Complete research scorecard evidence and gap text with all empirical source rows, reported availability states, and integration targets. Generated from ResearchSuiteReport evidence records and empirical availability rows using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not make empirical coverage complete.](../figures/research/research_evidence_detail.png){#fig:research_evidence_detail width=98%}
+![Complete research scorecard evidence and gap text with all empirical source rows, reported availability states, and integration targets. Generated from ResearchSuiteReport evidence records and empirical availability rows using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not make empirical coverage complete.](../../output/figures/research/research_evidence_detail.png){#fig:research_evidence_detail width=98%}
 
 ## Stack-synthesis review
 
@@ -61,11 +61,11 @@ The top synthesis finding is: **{{STACK_SYNTHESIS_TOP_FINDING}}**
 
 [@fig:stack_synthesis_dashboard] summarizes cross-stack synthesis metrics and readiness fractions.
 
-![Configured self-tests and heuristic readiness beside native inventory counts, native-unit cross-stack statistics, and prioritized findings. Generated from output/reports/stack_synthesis_review.json using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not make BeeStack digital-twin ready.](../figures/research/stack_synthesis_dashboard.png){#fig:stack_synthesis_dashboard}
+![Configured self-tests and heuristic readiness beside native inventory counts, native-unit cross-stack statistics, and prioritized findings. Generated from output/reports/stack_synthesis_review.json using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not make BeeStack digital-twin ready.](../../output/figures/research/stack_synthesis_dashboard.png){#fig:stack_synthesis_dashboard}
 
 [@fig:stack_synthesis_findings_detail] keeps the prioritized synthesis findings visible next to module readiness scores.
 
-![Module heuristic-readiness scores and known-gap counts beside all prioritized cross-stack findings. These are report diagnostics, not biological validation. Generated from output/reports/stack_synthesis_review.json using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not make BeeStack digital-twin ready.](../figures/research/stack_synthesis_findings_detail.png){#fig:stack_synthesis_findings_detail width=98%}
+![Module heuristic-readiness scores and known-gap counts beside all prioritized cross-stack findings. These are report diagnostics, not biological validation. Generated from output/reports/stack_synthesis_review.json using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not make BeeStack digital-twin ready.](../../output/figures/research/stack_synthesis_findings_detail.png){#fig:stack_synthesis_findings_detail width=98%}
 
 ## Module scorecards and fidelity labels
 

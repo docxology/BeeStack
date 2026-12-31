@@ -122,7 +122,7 @@ backend, fidelity tier, validation status, and regeneration command.
 
 [@fig:beestack_graphical_abstract] shows the executed reduced scenario, separately from the declared contract graph.
 
-![Executed reduced-scenario schematic: a fixed synthetic DanceVector updates BeeMind and BeeSwarm, BeeMind selects Body actions, Body observations enter BeeBrain, and BeeNiche receives an independent thermal update. Generated from reduced orchestrator execution flow and SimulationRecord contract using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not establish neural feedback, biological validation, or calibrated digital-twin behavior.](../figures/beestack_graphical_abstract.png){#fig:beestack_graphical_abstract}
+![Executed reduced-scenario schematic: a fixed synthetic DanceVector updates BeeMind and BeeSwarm, BeeMind selects Body actions, Body observations enter BeeBrain, and BeeNiche receives an independent thermal update. Generated from reduced orchestrator execution flow and SimulationRecord contract using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not establish neural feedback, biological validation, or calibrated digital-twin behavior.](../../output/figures/beestack_graphical_abstract.png){#fig:beestack_graphical_abstract}
 
 ## Module inventory versus executed routing
 

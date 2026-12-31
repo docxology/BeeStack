@@ -1,7 +1,7 @@
 paper:
   title: "BeeStack: An Evidence-Typed Scaffold for Whole-Colony Honeybee Simulation"
   subtitle: "A Body–Brain–Mind–Swarm–Niche Substrate for Auditable Apis mellifera Modeling"
-  version: "2.0"
+  version: "2026.12.31"
   date: "November 2026"
 
 authors:
@@ -16,7 +16,8 @@ authors:
     corresponding: false
 
 publication:
-  release_status: "unreleased candidate"
+  release_status: "unreleased"
+  intended_version: "2026.12.31"
   github_repository: "docxology/BeeStack"
   transmission_bookends:
     enabled: false
@@ -194,6 +195,16 @@ beestack:
     synthesis_validation_target: 0.9
     synthesis_artifact_coverage_target: 1.0
     synthesis_min_scholarship_refs: 7
+
+manuscript_dir: docs/manuscript
+
+# Only the standard reader uses this retained edition. Native hydration
+# consumes the numbered canonical inputs and the development paper version.
+retained_snapshot:
+  package_version: "2.0.0"
+  manuscript_version: "2.0"
+  source_commit: "a911eb0781726e5a036386a6e78bc04702b8dcb4"
+  inventory_sha256: "7f178048ec26b0bafbe522822b3fbfbf0a1f875c85a10893e5df4b158481ba1b"
 
 files:
   - resolved/00_abstract.md

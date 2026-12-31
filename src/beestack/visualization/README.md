@@ -65,7 +65,7 @@ The titled wrapper preserves Plotly's native full-document sizing and supported
 embedding modes, including copying the local bundle for `include_plotlyjs="directory"`.
 
 Every manuscript image requires a matching curated `FigureNarrative`; insert it
-through `manuscript_image_markdown()`. The default figure audit enforces exact
+through `manuscript_image_markdown()`. The generated `../../output/figures/` path works before and after hydration. The default figure audit enforces exact
 registered artifact paths and caption/label agreement; marking a sidecar `indexed`
 cannot waive that production contract.
 Dense overview figures should keep stable labels and add registered detail

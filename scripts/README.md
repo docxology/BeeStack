@@ -44,3 +44,9 @@ local manuscript tools, but never import another script or write sibling trees.
   outputs from existing prerequisite artifacts; use it in CI or full-gate
   scripts after `analysis_pipeline.py`, `analyze_empirical_bee_data.py`,
   `verify_bee_render.py`, and `review_stack_integrity.py` have already run once.
+
+The project adapter `standard_render_manuscript.py` validates the
+[retained edition](../docs/manuscript/README.md) with the shared standard
+checks. It delegates the original inventory and HTML checks to
+`beestack.retained_reader` and uses `manuscript_crossrefs.lua` before
+Pandoc's citation processor. Native release checks remain separate.

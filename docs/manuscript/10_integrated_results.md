@@ -40,17 +40,17 @@ reduced-kernel diagnostic with an explicit sidecar boundary.
 
 [@fig:body_energy] traces BeeBody energy witnesses across the integrated run.
 
-![Integrated-run BeeBody energy witness showing deterministic reduced energy accounting across control steps. Generated from output/data/simulation_records.json using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not calibrate honeybee energetics.](../figures/body_energy_timeseries.png){#fig:body_energy}
+![Integrated-run BeeBody energy witness showing deterministic reduced energy accounting across control steps. Generated from output/data/simulation_records.json using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not calibrate honeybee energetics.](../../output/figures/body_energy_timeseries.png){#fig:body_energy}
 
 [@fig:comb_fraction] traces BeeNiche comb occupancy. In a replay of the
 archived seed-only run the trace is flat. To assess a fresh run, compare
 its per-step values with its own starting layout.
 
-![Integrated-run comb-occupancy witness showing deterministic BeeNiche state changes across control steps. Generated from output/data/simulation_records.json using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not validate full hive ecology.](../figures/comb_fraction_timeseries.png){#fig:comb_fraction}
+![Integrated-run comb-occupancy witness showing deterministic BeeNiche state changes across control steps. Generated from output/data/simulation_records.json using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not validate full hive ecology.](../../output/figures/comb_fraction_timeseries.png){#fig:comb_fraction}
 
 [@fig:module_coverage] lists the supplied module contract inventory, not executed-edge coverage.
 
-![Module names present in the supplied contract inventory. Presence is not an edge-coverage score, behavioral proof, or biological validation. Generated from output/data/module_coverage.json using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not prove scientific validation completeness.](../figures/module_contract_coverage.png){#fig:module_coverage}
+![Module names present in the supplied contract inventory. Presence is not an edge-coverage score, behavioral proof, or biological validation. Generated from output/data/module_coverage.json using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not prove scientific validation completeness.](../../output/figures/module_contract_coverage.png){#fig:module_coverage}
 
 ## Run-summary and per-step artifact provenance
 

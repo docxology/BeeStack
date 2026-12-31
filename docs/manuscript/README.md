@@ -45,3 +45,24 @@ in `config.yaml`. This retained edition predates the synthetic deposition
 update. The archived graph and final fraction describe a seed-only run.
 Neither ordinary hydration nor the offline replay updates `resolved/`.
 Use newly generated, matching records and figures to evaluate a new run.
+
+The planned package and paper version is `2026.12.31`. The standard
+reader instead uses software `2.0.0` and manuscript `2.0` from
+[the retained source](https://github.com/docxology/BeeStack/tree/a911eb0781726e5a036386a6e78bc04702b8dcb4).
+The standard manifest records those versions, the source revision and
+inventory digest separately from the development version. It verifies the
+ordered text, bibliography and [original figures](figures/README.md).
+Use the native renderer to build a new edition.
+
+The standard reader keeps the vendored validator unchanged. From an installed
+development environment, build and check the retained edition separately.
+
+```sh
+uv run --no-sync python scripts/standard_render_manuscript.py --formats md,html --output-dir output/reader
+uv run --no-sync python scripts/standard_render_manuscript.py --check --output-dir output/reader
+```
+
+HTML and PDF require Pandoc with the project Lua filter and citation processor.
+PDF also requires XeLaTeX. The reader fails on unresolved references.
+Keep the output directory with the checkout so relative paths to the pinned
+figures remain valid.

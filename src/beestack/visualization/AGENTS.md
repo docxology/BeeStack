@@ -30,3 +30,6 @@
   in both rendered methods figures and raw exports; preserve actual numeric zero.
 - Default manuscript admission requires exact registered artifacts and matching
   captions/labels; indexed diagnostic metadata cannot bypass those checks.
+
+Keep generated image links resolvable from both `docs/manuscript/` and
+`output/manuscript/`. The retained snapshot has separate immutable images.

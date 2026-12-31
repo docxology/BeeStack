@@ -21,12 +21,12 @@ Keys must exist in [`references.bib`](references.bib). Author manuscript citatio
 ```markdown
 [@fig:body_energy] traces BeeBody energy witnesses across the integrated run.
 
-![Matplotlib beebody energy time series …](../figures/body_energy_timeseries.png){#fig:body_energy}
+![Matplotlib beebody energy time series …](../../output/figures/body_energy_timeseries.png){#fig:body_energy}
 ```
 
 - Every primary figure insert carries `{#fig:…}` and must have a matching `[@fig:…]` or `@fig:…` lead-in in the same file before the image line.
 - Prefer `manuscript_image_markdown()` in `src/beestack/visualization/figure_registry.py` for primary inserts so alt-text stays aligned with sidecars.
-- Images resolve from `output/figures/` at render time (paths in source use `../figures/…` relative to hydrated `output/manuscript/`).
+- Use `../../output/figures/` for new image links. They resolve in both `docs/manuscript/` and `output/manuscript/`.
 
 ### Primary figure label registry
 

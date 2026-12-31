@@ -1335,7 +1335,10 @@ def manuscript_relative_image_path(artifact_path: str) -> str:
     """Return a manuscript-relative path from a project-root artifact path."""
 
     normalized = _normalize_artifact_path(Path(artifact_path))
-    return "../" + normalized.removeprefix("output/")
+    # Both docs/manuscript and output/manuscript are two levels below the project.
+    if normalized.startswith("output/"):
+        return "../../" + normalized
+    return "../" + normalized
 
 
 def manuscript_image_markdown(narrative: FigureNarrative) -> str:

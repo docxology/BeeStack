@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "docs" / "api" / "index.md"
 TITLE = "BeeStack: An Evidence-Typed Scaffold for Whole-Colony Honeybee Simulation"
 ROOTS = ["src/beestack"]
-VERSION = "2.0.0"
+VERSION = "2026.12.31"
 
 
 def _summary(node: ast.AST | None) -> str:

@@ -129,3 +129,9 @@ Historical maintainability evidence: [`ISA.md`](docs/ISA.md), section J, and
 [`output/reports/thermo_nuclear_code_quality_review.md`](output/reports/thermo_nuclear_code_quality_review.md)
 record the May 2026 review. Those PASS/count statements are not current runtime
 or release evidence; use the current source-bound release receipt.
+
+## Release metadata
+
+Keep secrets out of citation and release files. Never force-push or move a
+published tag. Preserve the 2.0.0 package and 2.0 manuscript identifiers of
+the retained snapshot when changing the development version.

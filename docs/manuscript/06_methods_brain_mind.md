@@ -185,7 +185,7 @@ preferences, expected-free-energy terms, and policy scoring
 
 [@fig:brain_mind_anatomy_policy] places scholarly anatomy anchors beside controller analogies, not fitted mappings or executed neural feedback.
 
-![Scholarly anatomy and neuroethology anchors beside conceptual roles and controller analogies. Dashed links do not represent fitted mappings or executed neural feedback. Generated from source refresh ledger, BeeBrain source registry, and active-inference methods records using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not support connectome-scale, calcium-validated, or learned generative dynamics.](../figures/beebrain_beemind_anatomy_policy_map.png){#fig:brain_mind_anatomy_policy}
+![Scholarly anatomy and neuroethology anchors beside conceptual roles and controller analogies. Dashed links do not represent fitted mappings or executed neural feedback. Generated from source refresh ledger, BeeBrain source registry, and active-inference methods records using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not support connectome-scale, calcium-validated, or learned generative dynamics.](../../output/figures/beebrain_beemind_anatomy_policy_map.png){#fig:brain_mind_anatomy_policy}
 
 ## Reported Brain metrics and availability boundaries
 
@@ -199,7 +199,7 @@ and the top gap is propagated as {{METHODS_TOP_GAP}}.
 
 [@fig:brain_methods_completeness] lists native Brain metrics, reported source availability, and conservative interpretation.
 
-![BeeBrain native report metrics beside configured self-tests, reported availability, claim tier, and conservative interpretation. Generated from MethodsAnalysisReport and empirical analysis report using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not support connectome-scale or calcium-validated dynamics.](../figures/methods/beebrain_methods_empirical_completeness.png){#fig:brain_methods_completeness}
+![BeeBrain native report metrics beside configured self-tests, reported availability, claim tier, and conservative interpretation. Generated from MethodsAnalysisReport and empirical analysis report using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not support connectome-scale or calcium-validated dynamics.](../../output/figures/methods/beebrain_methods_empirical_completeness.png){#fig:brain_methods_completeness}
 
 ## Reduced neural dynamics without connectome calibration
 
@@ -253,7 +253,7 @@ margin, policy-switch count, and final energy. The figure is written to
 
 [@fig:mind_methods_policy] exposes the Mind policy-landscape witness panel.
 
-![Native expected-free-energy, policy-margin, and action-contract metrics beside configured self-test and evidence-boundary context. Generated from MethodsAnalysisReport and policy-selection diagnostics using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not support a learned or biologically calibrated generative model.](../figures/methods/beemind_methods_policy_landscape.png){#fig:mind_methods_policy}
+![Native expected-free-energy, policy-margin, and action-contract metrics beside configured self-test and evidence-boundary context. Generated from MethodsAnalysisReport and policy-selection diagnostics using Matplotlib/pandas. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not support a learned or biologically calibrated generative model.](../../output/figures/methods/beemind_methods_policy_landscape.png){#fig:mind_methods_policy}
 
 ## Unlearned BeeMind transition and observation models
 

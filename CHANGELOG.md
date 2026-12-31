@@ -12,6 +12,19 @@ All notable changes to BeeStack are documented in this file.
 - Remove obsolete chapter links and keep manuscript and audit guide links usable
   from their generated locations.
 
+## [2026.12.31] (planned)
+
+### Changed
+
+- Use a calendar version for development. Keep the retained software 2.0.0
+  and manuscript 2.0 identities in the standard reader and its manifest.
+- Align the development CodeMeta software license with the MIT license file.
+  Third-party license notices and historical releases are unchanged.
+- Run the project cross-reference filter and citation processor for the
+  archived reader. Verify all internal anchors and bibliography targets.
+- Resolve canonical figure links before and after hydration. Pin the original
+  images for the retained edition independently of later runs.
+
 ## [2.0.0] — unreleased candidate
 
 ### Breaking contracts

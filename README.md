@@ -152,11 +152,13 @@ uv run python scripts/verify_generated_reports.py
 uv run python scripts/audit_publication_readiness.py --check
 ```
 
-## Release 2.0 candidate
+## Development and the retained 2.0 candidate
 
-Version authority: `src/beestack/version.py`; package metadata is `2.0.0` and
-`docs/manuscript/config.yaml` declares manuscript `2.0`. This is a major API
-cutover: required full-bearing heading/model connectivity, explicit missing
+`src/beestack/version.py` identifies development package and manuscript
+`2026.12.31`. This planned version has no release date or DOI. The
+[retained reader](docs/manuscript/README.md) reproduces package `2.0.0`
+and manuscript `2.0` from the original seed-only run. Its major API
+cutover covered required full-bearing heading/model connectivity, explicit missing
 empirical values, root-aware provenance, and verified download-completion records.
 Python support is >=3.11,<3.13; the development/CI pin is 3.12.16.
 
@@ -178,7 +180,7 @@ an exact curated registry path and matching caption/label, not an indexed fallba
 Empirical primary figures require current, data-bound analysis; retained historical
 empirical images are rejected from the manuscript.
 `10.5281/zenodo.20420557` identifies the [historical 1.0 deposit](https://zenodo.org/records/20420557),
-not 2.0; the new `publication.doi` stays empty until a version-specific DOI is assigned.
+and applies only to that deposit. The current `publication.doi` stays empty until a version-specific DOI is assigned.
 Strict deposit admission rejects empty/malformed and known historical DOIs; offline
 shape/history checks do not verify assignment of an unknown DOI. Never reuse the
 older DOI. See `CHANGELOG.md` for contracts and limitations.

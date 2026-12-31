@@ -1,6 +1,6 @@
 # Verification — BeeStack: An Evidence-Typed Scaffold for Whole-Colony Honeybee Simulation
 
-Run these checks from a clean checkout (`v2.0.0`):
+Run these checks from a clean development checkout:
 
 ```bash
 uv sync --locked --all-extras
@@ -25,7 +25,7 @@ python scripts/check_compliance.py --root .
 The checks establish that the code tests pass in the documented environment,
 that `docs/manuscript/` sources are complete and have no unresolved
 placeholders, that `docs/api/index.md` matches the generated source index,
-that version `2.0.0` agrees across package metadata, citation, and
+that planned version `2026.12.31` agrees across package metadata, citation, and
 changelog, and that all required docxology public-repository standard surfaces
 exist. They do not independently validate scientific claims or external
 services; repository-specific evidence and limitations live in `docs/` and the

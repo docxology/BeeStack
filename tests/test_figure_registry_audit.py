@@ -9,7 +9,10 @@ from PIL import Image
 
 from beestack.figure_audit import audit_figures
 from beestack.visualization.figure_registry import (
+    all_figure_narratives,
     figure_narrative_for_path,
+    manuscript_image_markdown,
+    manuscript_relative_image_path,
 )
 
 
@@ -284,3 +287,17 @@ def test_figure_audit_accepts_compound_backend_caption_contract(tmp_path: Path) 
     )
 
     assert not audit.primary_caption_contract_failures
+
+
+def test_registered_image_markup_resolves_in_both_locations() -> None:
+    root = Path(__file__).resolve().parents[1]
+    entries = all_figure_narratives()
+    assert entries
+    for narrative in entries:
+        artifact = root / narrative.artifact_path
+        link = manuscript_relative_image_path(narrative.artifact_path)
+        assert link == manuscript_relative_image_path(str(artifact))
+        assert f"]({link})" in manuscript_image_markdown(narrative)
+        for folder in ("docs/manuscript", "output/manuscript"):
+            assert (root / folder / link).resolve() == artifact
+    assert manuscript_relative_image_path("figures/test.png") == "../figures/test.png"
