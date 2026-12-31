@@ -45,3 +45,9 @@ uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/
 
 Open `output/pdf/BeeStack_combined.pdf`, `output/web/index.html`, and
 `output/reports/validation_report.json` in the disposable BeeStack checkout.
+
+The snapshot writer accepts both `../../output/figures/` in the canonical
+sections and historical `../figures/` destinations. Both must resolve to
+the same archived files under `output/figures/` with matching sidecars.
+The [standard reader](manuscript/README.md) writes separately to
+`output/reader/` and retains the original edition identity.

@@ -166,7 +166,11 @@ uv run python scripts/verify_generated_reports.py
 ## Documentation And Manuscript
 
 ```bash
+uv run --no-sync python scripts/standard_render_manuscript.py --root . --formats md,html
+uv run --no-sync python scripts/standard_render_manuscript.py --root . --check
+uv run --no-sync python scripts/signpost_project_tree.py
 uv run python scripts/audit_documentation.py
+uv run --no-sync python scripts/signpost_project_tree.py --check
 uv run python scripts/z_generate_manuscript_variables.py
 ```
 

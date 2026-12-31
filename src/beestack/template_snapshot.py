@@ -7,7 +7,9 @@ import re
 from math import isfinite
 from pathlib import Path
 
-_IMAGE = re.compile(r"\]\(\.\./(figures/[^ )]+)\)\{#(fig:[-\w.:]+)")
+# Canonical inputs use ../../output/figures/. Older snapshots used ../figures/
+# relative to the hydrated manuscript. Both must resolve in the same registry.
+_IMAGE = re.compile(r"\]\(\.\./(?:\.\./output/)?(figures/[^ )]+)\)\{#(fig:[-\w.:]+)")
 _NUMBER = re.compile(r"-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?")
 
 

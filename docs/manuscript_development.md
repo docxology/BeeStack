@@ -94,6 +94,8 @@ they do not certify the production manuscript registry.
 uv run python scripts/analysis_pipeline.py
 uv run python scripts/z_generate_manuscript_variables.py
 uv run python scripts/render_manuscript.py
+uv run --no-sync python scripts/standard_render_manuscript.py --root . --formats md,html
+uv run --no-sync python scripts/standard_render_manuscript.py --root . --check
 uv run python scripts/signpost_project_tree.py
 uv run python scripts/audit_documentation.py
 uv run python scripts/run_security_audit.py

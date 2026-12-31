@@ -11,7 +11,6 @@ import subprocess
 from pathlib import Path
 
 from _docxology_standard.manuscript import (
-    DEFAULT_OUTPUT_DIR,
     RENDER_SCHEMA,
     SOURCE_DATE_EPOCH,
     check_manuscript,
@@ -96,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--validate-only", action="store_true")
     args = parser.parse_args(argv)
     root = args.root.resolve()
-    out = (args.output_dir or root / DEFAULT_OUTPUT_DIR).resolve()
+    out = (args.output_dir or root / "output/reader").resolve()
     try:
         if _print(validate_manuscript(root)):
             return 1

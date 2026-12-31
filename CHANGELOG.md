@@ -18,8 +18,13 @@ All notable changes to BeeStack are documented in this file.
 
 - Use a calendar version for development. Keep the retained software 2.0.0
   and manuscript 2.0 identities in the standard reader and its manifest.
+- Generate and check the retained reader before signposting and auditing
+  the output paths during full verification.
 - Align the development CodeMeta software license with the MIT license file.
   Third-party license notices and historical releases are unchanged.
+- Preserve figure lookup for both historical and canonical links in the
+  Template replay. Separate the retained reader output from native hydration
+  and derive the API index version from package metadata.
 - Run the project cross-reference filter and citation processor for the
   archived reader. Verify all internal anchors and bibliography targets.
 - Resolve canonical figure links before and after hydration. Pin the original

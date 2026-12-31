@@ -14,6 +14,10 @@ diagnosis; neither diagnostics nor temporary-project regression inputs skip gate
 BLAS/OpenMP/NumExpr thread limits match the single-thread native verification
 environment; this is a resource/reproducibility control, not proof of a latency cause.
 
+The verification job renders and checks the retained Markdown and HTML
+reader with Pandoc after the native bootstrap PDF. Signposting covers
+the reader directory before the documentation audit checks its manifest.
+
 Native tooling uses Ubuntu's signed primary HTTPS archive, with the runner's
 distribution codename and archive keyring. A repository-local deb822 source file
 is passed only to the two APT commands; image-provided mirrors/PPAs and host APT

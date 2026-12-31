@@ -54,7 +54,8 @@ inventory digest separately from the development version. It verifies the
 ordered text, bibliography and [original figures](figures/README.md).
 Use the native renderer to build a new edition.
 
-The standard reader keeps the vendored validator unchanged. From an installed
+The standard reader writes to `output/reader/` by default. Native hydration
+continues to use `output/manuscript/`. From an installed
 development environment, build and check the retained edition separately.
 
 ```sh

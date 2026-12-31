@@ -13,6 +13,7 @@ import yaml
 
 from beestack import __version__
 from beestack.retained_reader import verify_reader_html
+from beestack.template_snapshot import write_template_snapshot_metadata
 from beestack.version import MANUSCRIPT_VERSION, PACKAGE_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,7 +89,8 @@ def test_retained_reader_uses_original_identity_and_images(tmp_path: Path) -> No
         str(tmp_path),
     ]
     subprocess.run([*cli, "--formats", "md"], check=True)
-    out = tmp_path / "output/manuscript"
+    out = tmp_path / "output/reader"
+    assert not (tmp_path / "output/manuscript").exists()
     subprocess.run([*cli, "--check"], check=True)
     manifest = json.loads((out / "render_manifest.json").read_text())
     record = manifest["retained_snapshot"]
@@ -157,3 +159,55 @@ def test_historical_html_resolves_references_or_refuses_missing_renderer(tmp_pat
     text = (tmp_path / "_combined_manuscript.md").read_text()
     with pytest.raises(ValueError, match="cross-references"):
         verify_reader_html(text + "\n\n[@sec:missing]\n", page)
+
+
+def test_template_snapshot_resolves_canonical_and_legacy_image_paths(tmp_path: Path) -> None:
+    source = ROOT / "docs/manuscript"
+    inputs = tmp_path / "docs/manuscript"
+    output = tmp_path / "output"
+    for directory in (inputs, output / "data", output / "manuscript"):
+        directory.mkdir(parents=True)
+    variables = json.loads((ROOT / "output/data/manuscript_variables.json").read_bytes())
+    canonical = sorted(source.glob("[0-9][0-9]_*.md"))
+    assert len(canonical) == 18
+    for page in canonical:
+        for path in re.findall(r"\]\(\.\./\.\./output/(figures/[^ )]+\.png)\)", page.read_text()):
+            dest = output / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            for suffix in (".png", ".json"):
+                shutil.copyfile(
+                    (ROOT / "output" / path).with_suffix(suffix), dest.with_suffix(suffix)
+                )
+    inventories = []
+    for pages in (canonical, sorted((source / "resolved").glob("[0-9][0-9]_*.md"))):
+        for page in pages:
+            shutil.copyfile(page, inputs / page.name)
+        shutil.copyfile(source / "config.yaml", output / "manuscript/config.yaml")
+        write_template_snapshot_metadata(tmp_path, variables)
+        inventories.append(json.loads((output / "figures/figure_registry.json").read_bytes()))
+    assert len(inventories[0]) == 33
+    assert inventories[0] == inventories[1]
+    for label, row in inventories[0].items():
+        assert row["label"] == label
+        assert (tmp_path / row["path"]).is_file()
+        sidecar = json.loads((tmp_path / row["generated_by"]).read_bytes())
+        assert sidecar["figure_path"] == row["path"]
+        assert sidecar["manuscript_label"] == label
+    # Removing a real input in the temporary copy must invalidate the snapshot.
+    (tmp_path / next(iter(inventories[0].values()))["path"]).rename(tmp_path / "missing.png")
+    with pytest.raises(ValueError, match="Missing or invalid archived figure"):
+        write_template_snapshot_metadata(tmp_path, variables)
+
+
+def test_api_index_reads_project_version(tmp_path: Path) -> None:
+    script = tmp_path / "scripts/build_api_docs.py"
+    script.parent.mkdir()
+    (tmp_path / "docs/api").mkdir(parents=True)
+    (tmp_path / "src/beestack").mkdir(parents=True)
+    shutil.copyfile(ROOT / "scripts/build_api_docs.py", script)
+    shutil.copyfile(ROOT / "src/beestack/version.py", tmp_path / "src/beestack/version.py")
+    project = (ROOT / "pyproject.toml").read_text()
+    for version in (PACKAGE_VERSION, "2027.01.01"):
+        (tmp_path / "pyproject.toml").write_text(project.replace(PACKAGE_VERSION, version))
+        subprocess.run([sys.executable, str(script), "--write"], check=True)
+        assert f"Package version: `{version}`" in (tmp_path / "docs/api/index.md").read_text()

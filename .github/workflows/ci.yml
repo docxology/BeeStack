@@ -164,6 +164,11 @@ jobs:
       - name: Bootstrap combined PDF for first-checkout documentation checks
         run: uv run python scripts/render_manuscript.py
 
+      - name: Render and verify the retained manuscript before the documentation audit
+        run: |
+          uv run --no-sync python scripts/standard_render_manuscript.py --root . --formats md,html
+          uv run --no-sync python scripts/standard_render_manuscript.py --root . --check
+
       - name: Complete generated-output signposting
         run: uv run python scripts/signpost_project_tree.py
 
