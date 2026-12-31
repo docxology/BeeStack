@@ -18,7 +18,7 @@ are removed only after the current sections have been resolved and written;
 this is not an atomic transaction across all output files.
 
 For section roles, figure-callout rules, claim tiers, and the review checklist,
-see the [manuscript development guide](../manuscript_development.md). For every number derived from code,
+see the [manuscript development guide](../../docs/manuscript_development.md). For every number derived from code,
 configuration, or generated reports, prefer a supported template token over a
 literal value. For every fidelity claim, state whether the evidence is strict
 FlyBody/MuJoCo, empirical reduced, reduced validated, or diagnostic/schematic.
@@ -35,8 +35,13 @@ Primary-source identity evidence and unresolved retrieval gaps are retained in
 do not establish manuscript claim validity or biological validation; consult
 the recorded scope limits before reusing a citation.
 
-The [offline snapshot build](../template_snapshot.md) replays the retained variables and published figure sidecars with the pinned Template runner. Use the native renderer for release sealing.
+The [offline snapshot build](../../docs/template_snapshot.md) replays the retained variables and published figure sidecars with the pinned Template runner. Use the native renderer for release sealing.
 
 ## Public-repository standard snapshot
 
-The numbered template-token sections remain the canonical hydration inputs for `scripts/z_generate_manuscript_variables.py`; `resolved/` is the hydrated snapshot listed in `config.yaml` for the docxology public-repository standard validator and renderer.
+The numbered sections with tokens are the canonical hydration inputs.
+The standard validator and renderer use the `resolved/` snapshot listed
+in `config.yaml`. This retained edition predates the synthetic deposition
+update. The archived graph and final fraction describe a seed-only run.
+Neither ordinary hydration nor the offline replay updates `resolved/`.
+Use newly generated, matching records and figures to evaluate a new run.

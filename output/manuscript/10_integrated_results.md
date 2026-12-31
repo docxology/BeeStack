@@ -20,8 +20,11 @@ selected policy was `nurse_brood`, the final body speed was
 168; an agent may be counted on multiple ticks. This is not a
 unique-follower count or evidence of realized task reassignment.
 
-The final comb occupancy fraction was 0.083, and the
-brood-temperature error at the final step was
+The supplied run summary reports a final comb occupancy fraction of
+0.083. The archived seed-only run predates the synthetic
+update in [@sec:methods_niche]. Replaying its variables preserves the
+initial occupancy and provides no measurement of growth under that rule.
+The brood-temperature error at the final step was
 2.875 °C from the configured 34
 °C target [@kronenberg1982colonial]. The optional template-bank diagnostic
 reports odor `N/A` and alignment
@@ -39,7 +42,9 @@ reduced-kernel diagnostic with an explicit sidecar boundary.
 
 ![Integrated-run BeeBody energy witness showing deterministic reduced energy accounting across control steps. Generated from output/data/simulation_records.json using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not calibrate honeybee energetics.](../figures/body_energy_timeseries.png){#fig:body_energy}
 
-[@fig:comb_fraction] traces BeeNiche comb occupancy across the integrated run.
+[@fig:comb_fraction] traces BeeNiche comb occupancy. In a replay of the
+archived seed-only run the trace is flat. To assess a fresh run, compare
+its per-step values with its own starting layout.
 
 ![Integrated-run comb-occupancy witness showing deterministic BeeNiche state changes across control steps. Generated from output/data/simulation_records.json using Matplotlib. Sidecar validation checks image integrity, source routing, and declared claim tier. Does not validate full hive ecology.](../figures/comb_fraction_timeseries.png){#fig:comb_fraction}
 

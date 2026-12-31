@@ -7,3 +7,5 @@
 - Maintain backwards-compatible exports from each subpackage `__init__.py`.
 - Keep `config.py` as the source of manifest-driven parameters and validation.
 - Keep `contracts.py` as the typed boundary between modules.
+- Keep wax selection in BeeNiche and record the resulting grid after the thermal step.
+- Preserve source destinations when quoting relative guide links in audit reports.

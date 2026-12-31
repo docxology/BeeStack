@@ -22,6 +22,7 @@ from .mind import (
     update_belief_from_dance,
 )
 from .niche import CombGrid, comb_metrics, empty_comb, seed_hex_comb, thermal_step
+from .niche.comb import _grow_comb
 from .swarm import (
     BeeAgent,
     PheromoneField,
@@ -157,7 +158,8 @@ def step_simulation(
 
     heat = np.zeros(cfg.niche.comb_shape, dtype=float)
     heat[0:2, 0:2, 0] = 0.05
-    comb = thermal_step(state.comb, cfg, heat_sources=heat, fanning_rate=0.2)
+    comb = _grow_comb(state.comb, cfg)
+    comb = thermal_step(comb, cfg, heat_sources=heat, fanning_rate=0.2)
     metrics = comb_metrics(comb, cfg)
     next_state = SimulationState(
         step_index=state.step_index + 1,

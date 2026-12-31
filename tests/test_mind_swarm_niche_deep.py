@@ -14,7 +14,7 @@ import numpy as np
 import pytest
 
 from beestack.brain import WaggleFollowerSummary
-from beestack.config import BeeStackConfig
+from beestack.config import BeeStackConfig, config_from_mapping
 from beestack.digital_twin import (
     EvidenceTier,
     TwinScale,
@@ -178,18 +178,31 @@ def test_local_comb_density_is_exact_ratio_of_neighborhood() -> None:
     assert whole == pytest.approx(np.count_nonzero(grid.occupancy) / grid.occupancy.size)
 
 
+def test_wax_requires_strictly_more_than_the_configured_density() -> None:
+    cfg = config_from_mapping({"niche": {"wax_deposit_threshold": 0.5}})
+    grid = empty_comb(cfg)
+    cell = (0, 0, 0)
+    for density in (0.0, 0.5):
+        assert deposit_wax(grid, cell, density, cfg).occupancy[cell] == EMPTY
+    assert deposit_wax(grid, cell, np.nextafter(0.5, 1.0), cfg).occupancy[cell] == COMB_WALL
+    assert grid.occupancy[cell] == EMPTY
+    for threshold in (-0.1, 1.1):
+        with pytest.raises(ValueError, match="wax_deposit_threshold"):
+            config_from_mapping({"niche": {"wax_deposit_threshold": threshold}})
+
+
 def test_comb_content_round_trip_preserves_temperature_and_occupancy() -> None:
     cfg = BeeStackConfig()
     grid = empty_comb(cfg)
     seeded = seed_hex_comb(grid, layer=0)
-    deposited = deposit_wax(seeded, (1, 1, 0), local_density=0.0, cfg=cfg)
+    deposited = deposit_wax(seeded, (1, 1, 0), local_density=1.0, cfg=cfg)
     assert deposited.occupancy[1, 1, 0] == COMB_WALL
     for content in (BROOD_CELL, HONEY_CELL, POLLEN_CELL, PROPOLIS):
         filled = assign_cell_content(deposited, (1, 1, 0), content)
         assert filled.occupancy[1, 1, 0] == content
     assert np.array_equal(filled.temperature_c, grid.temperature_c)
     brood = assign_cell_content(deposited, (1, 1, 0), BROOD_CELL)
-    again = deposit_wax(brood, (1, 1, 0), local_density=0.0, cfg=cfg)
+    again = deposit_wax(brood, (1, 1, 0), local_density=1.0, cfg=cfg)
     assert again.occupancy[1, 1, 0] == BROOD_CELL
 
 

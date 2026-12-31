@@ -17,7 +17,9 @@ without MuJoCo substeps, while strict render/environment paths are separate.
 - `swarm`: agent count, represented colony size, pheromone grid, and dance
   recruitment fan-out.
 - `niche`: comb grid, brood thermal band, wax threshold, ambient temperature,
-  and foraging radius.
+  and foraging radius. `wax_deposit_threshold` must be between zero and one
+  inclusive. Only larger in-plane neighbor fractions permit deposition, so a
+  threshold of one disables growth.
 - `flybody`: FlyBody action dimension, local fork path, walk-imitation
   task options, rollout horizon, and rendered-frame motion validation.
 - `empirical`: BeeBrain dataset IDs, calcium-imaging protocol metadata,

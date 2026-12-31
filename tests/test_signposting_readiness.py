@@ -118,6 +118,28 @@ def test_signposted_directories_ignores_local_tooling_hidden_dirs(tmp_path: Path
     assert ".vscode" not in relative
 
 
+def test_audit_keeps_source_relative_guide_links_working_from_reports(tmp_path: Path) -> None:
+    docs = tmp_path / "docs"
+    reports = tmp_path / "output/reports"
+    docs.mkdir()
+    reports.mkdir(parents=True)
+    (docs / "README.md").write_text(
+        (PROJECT_ROOT / "docs/README.md").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    (tmp_path / "README.md").write_text(
+        "Reduced [guide](docs/overview.md#model) and [web](https://example.org/guide).\n"
+        "![Reduced witness](../figures/witness.png)\n",
+        encoding="utf-8",
+    )
+    markdown = documentation_audit_markdown(audit_documentation(tmp_path))
+    for name in ("empirical_beebrain.md", "flybody_integration.md", "visualization_gallery.md"):
+        assert f"](../../docs/{name})" in markdown
+        assert (PROJECT_ROOT / "docs" / name).is_file()
+    assert "[guide](../../docs/overview.md#model)" in markdown
+    assert "[web](https://example.org/guide)" in markdown
+    assert "![Reduced witness](../figures/witness.png)" in markdown
+
+
 def test_documentation_audit_ignores_template_snapshot_only_outputs(tmp_path: Path) -> None:
     (tmp_path / "docs").mkdir()
     (tmp_path / "output" / "manuscript").mkdir(parents=True)

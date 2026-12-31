@@ -4,6 +4,14 @@
 
 All notable changes to BeeStack are documented in this file.
 
+### Fixed
+
+- Apply the wax threshold to in-plane neighbor support before each thermal update
+  and record the resulting comb occupancy in the integrated rollout.
+  Distinguish the historical seed-only run from this synthetic update.
+- Remove obsolete chapter links and keep manuscript and audit guide links usable
+  from their generated locations.
+
 ## [2.0.0] — unreleased candidate
 
 ### Breaking contracts
