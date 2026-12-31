@@ -167,7 +167,7 @@ def test_niche_comb_deposition_content_metrics_and_thermal_step() -> None:
     grid = empty_comb(cfg)
     seeded = seed_hex_comb(grid, layer=0)
     assert np.count_nonzero(seeded.occupancy) > 0
-    deposited = deposit_wax(seeded, (1, 1, 1), local_density=0.0, cfg=cfg)
+    deposited = deposit_wax(seeded, (1, 1, 1), local_density=1.0, cfg=cfg)
     filled = assign_cell_content(deposited, (1, 1, 1), BROOD_CELL)
     honey = assign_cell_content(filled, (0, 0, 0), HONEY_CELL)
     heat = np.zeros(cfg.niche.comb_shape)
@@ -186,7 +186,7 @@ def test_niche_comb_deposition_content_metrics_and_thermal_step() -> None:
     assert landscape_patch_value(1.0, 1.0, competition=0.2) > landscape_patch_value(
         4.0, 1.0, competition=0.2
     )
-    unchanged = deposit_wax(seeded, (1, 1, 1), local_density=1.0, cfg=cfg)
+    unchanged = deposit_wax(seeded, (1, 1, 1), local_density=0.0, cfg=cfg)
     assert unchanged.occupancy[1, 1, 1] == 0
     ambient = thermal_step(grid, cfg)
     assert ambient.temperature_c.shape == grid.temperature_c.shape

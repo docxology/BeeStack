@@ -437,6 +437,8 @@ def validate_config(cfg: BeeStackConfig) -> None:
         raise ValueError("waggle.orientation_confidence_target must be in [0, 1]")
     if any(axis <= 0 for axis in cfg.niche.comb_shape):
         raise ValueError("comb_shape axes must be positive")
+    if not 0 <= cfg.niche.wax_deposit_threshold <= 1:
+        raise ValueError("niche.wax_deposit_threshold must be in [0, 1]")
     if not 0 <= cfg.niche.thermoregulation_gain <= 1:
         raise ValueError("niche.thermoregulation_gain must be in [0, 1]")
     if not 0 <= cfg.niche.seasonal_forage_amplitude <= 1:

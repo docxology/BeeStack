@@ -45,10 +45,14 @@
   against generated project-local artifacts and matching format-independent sidecars.
 - PDF geometry comes from `metadata.geometry` in `config.yaml`; the local renderer
   records its Pandoc/XeLaTeX commands and working directories. Use the local renderer
-  for release sealing and the [pinned snapshot guide](../template_snapshot.md)
+  for release sealing and the [pinned snapshot guide](../../docs/template_snapshot.md)
   for independent format verification.
+- Link guides outside this directory through `../../docs/` so the same
+  links resolve in the source tree and the hydrated manuscript.
 - After edits, run `scripts/z_generate_manuscript_variables.py` and check that
   no unresolved token placeholders remain in `output/manuscript/`.
+- Keep the historical `resolved/` sections separate from current results.
+  Hydration and snapshot replay write to `output/manuscript/` only.
 - Render the combined PDF inside BeeStack with
   `uv run python scripts/render_manuscript.py` after hydration. Follow the root README's
   bootstrap/audit/final-seal order; inspect the actual rendered pages before release.

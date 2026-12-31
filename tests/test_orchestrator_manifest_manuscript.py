@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 import yaml
 
-from beestack.config import BeeStackConfig
+from beestack.config import BeeStackConfig, config_from_mapping
 from beestack.integrity import (
     integrity_review_markdown,
     stack_integrity_review,
@@ -19,6 +19,7 @@ from beestack.integrity import (
 )
 from beestack.manifest import model_card, module_coverage
 from beestack.manuscript_variables import generate_variables
+from beestack.niche import COMB_WALL, EMPTY
 from beestack.orchestrator import (
     initialize_simulation,
     run_simulation,
@@ -38,6 +39,42 @@ def test_initialize_and_step_simulation_cover_all_modules() -> None:
     assert record.wing_power_mw > 0
     assert record.comb_fraction > 0
     assert next_state.brain.kc_code.active_fraction <= 0.02
+
+
+def test_integrated_comb_grows_before_thermal_update_and_recording() -> None:
+    cfg = BeeStackConfig()
+    initial = initialize_simulation(cfg)
+    before = initial.comb.occupancy.copy()
+    updated, record = step_simulation(initial, cfg)
+    np.testing.assert_array_equal(initial.comb.occupancy, before)
+    changed = np.argwhere(updated.comb.occupancy != before)
+    assert changed.shape == (1, 3)
+    x, y, z = changed[0]
+    assert z == 0 and before[x, y, z] == EMPTY
+    assert updated.comb.occupancy[x, y, z] == COMB_WALL
+    # The new wall receives occupied-cell regulation on the same tick.
+    assert updated.comb.temperature_c[x, y, z] > cfg.niche.ambient_temperature_c + 0.05
+    assert record.comb_fraction == pytest.approx((np.count_nonzero(before) + 1) / before.size)
+
+    result = run_simulation(cfg, steps=6)
+    expected = (np.count_nonzero(before) + np.arange(1, 7)) / before.size
+    np.testing.assert_allclose([row.comb_fraction for row in result.records], expected)
+    assert result.summary()["final_comb_fraction"] == pytest.approx(expected[-1])
+    np.testing.assert_array_equal(result.initial_state.comb.occupancy, before)
+
+
+@pytest.mark.parametrize("shape", [(18, 12, 4), (1, 1, 1), (1, 1, 2)])
+def test_comb_stays_fixed_without_sufficient_in_plane_support(shape: tuple[int, int, int]) -> None:
+    # On the default seed the densest empty edge has two occupied neighbors
+    # out of five. Equality must not deposit. A one-site sheet has no neighbors.
+    threshold = 0.4 if shape[0] > 1 else 0.0
+    cfg = config_from_mapping({"niche": {"comb_shape": shape, "wax_deposit_threshold": threshold}})
+    result = run_simulation(cfg, steps=2)
+    before = result.initial_state.comb.occupancy
+    np.testing.assert_array_equal(result.final_state.comb.occupancy, before)
+    assert all(
+        row.comb_fraction == np.count_nonzero(before) / before.size for row in result.records
+    )
 
 
 def test_run_simulation_is_deterministic_and_summarizable() -> None:
@@ -244,6 +281,10 @@ def test_real_analysis_advances_state_and_hydrates_manuscript(
     assert np.all(np.isfinite(energy))
     assert np.all(energy > 0.0)
     assert np.ptp(energy) > 0.0
+    fractions = np.asarray([row["comb_fraction"] for row in records])
+    assert fractions[-1] > fractions[0] and np.all(np.diff(fractions) >= 0)
+    variables = json.loads((project_root / "output/data/manuscript_variables.json").read_text())
+    assert float(variables["FINAL_COMB_FRACTION"]) == pytest.approx(fractions[-1], abs=0.0005)
     manifest = json.loads((project_root / "output/data/animation_manifest.json").read_text())
     assert manifest["flybody_contact_physics"]["passed"]
     resolved = "\n".join(

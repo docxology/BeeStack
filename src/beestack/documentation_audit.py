@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+import urllib.parse
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -102,11 +103,27 @@ class DocumentationAudit:
         return asdict(self)
 
 
+def _report_claim(line: str, source: Path, reports: Path) -> str:
+    """Keep inline guide links usable when quoting a source in the audit."""
+
+    def rebase(match: re.Match[str]) -> str:
+        target = urllib.parse.urlsplit(match.group(2))
+        if target.scheme or target.netloc or target.path.startswith("/"):
+            return match.group(0)
+        destination = source.parent / target.path if target.path else source
+        relative = Path(os.path.relpath(destination, reports)).as_posix()
+        return match.group(1) + target._replace(path=relative).geturl()
+
+    # Manuscript images already use output-relative paths, unlike guide links.
+    return re.sub(r"(?<!!)(\[[^\]\n]+\]\()([^\s)]+)(?=\))", rebase, line.strip("- ").strip())
+
+
 def audit_documentation(project_root: Path) -> DocumentationAudit:
     """Audit README, docs, manuscript, and script docs for current run integrity."""
 
     documents = _documentation_files(project_root)
-    combined = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in documents)
+    contents = {path: path.read_text(encoding="utf-8", errors="replace") for path in documents}
+    combined = "\n".join(contents.values())
     commands = re.findall(r"uv run [^\n`]+", combined)
     links = re.findall(r"https?://[^\s)>\"]+", combined)
     output_refs = tuple(
@@ -137,7 +154,12 @@ def audit_documentation(project_root: Path) -> DocumentationAudit:
     unresolved = re.findall(r"\{\{[A-Z0-9_]+\}\}", resolved_manuscript)
     fidelity_claims = tuple(
         sorted(
-            {line.strip("- ").strip() for line in combined.splitlines() if _is_fidelity_line(line)}
+            {
+                _report_claim(line, source, project_root / "output" / "reports")
+                for source, text in contents.items()
+                for line in text.splitlines()
+                if _is_fidelity_line(line)
+            }
         )
     )
     source_audit = audit_sources(project_root)

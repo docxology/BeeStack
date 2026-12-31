@@ -9,16 +9,21 @@ compatible with future BEEHAVE [@becher2014beehave] and Hiveopolis
 
 ## Comb construction
 
-The comb kernel maintains a four-channel content field over the comb
-voxel grid. Wax deposition updates local comb occupancy, neighborhood
-density, and content metrics. The dimensionless wax deposition threshold
-(`wax_deposit_threshold`) is a synthetic model setting, not a value
-established by a verified comb-construction source: below the threshold, no new
-cell is produced; above it, neighborhood-coordinated deposition raises
-local occupancy. The kernel records the final comb occupancy fraction
-({{FINAL_COMB_FRACTION}} at the end of the integrated run) and the
-mean over the rollout so that comb growth is auditable as a time series
-rather than only as an endpoint.
+The reduced driver seeds a staggered pattern in a single comb sheet.
+Each tick it selects the empty voxel with the largest fraction of occupied
+neighbors in its sheet. The neighborhood includes diagonals and excludes
+the target and off-grid sites. A site with no neighbors has zero support.
+Grid order breaks ties. The driver adds a wall at that site only when the
+fraction strictly exceeds `wax_deposit_threshold`, then updates the
+thermal field. Existing content is preserved.
+
+The threshold and the limit of one wall per tick are synthetic settings.
+The rule has no worker-level wax supply or calibrated construction rate.
+The driver records the occupied fraction of the full grid at each step.
+The archived seed-only run predates this update. When that run is
+replayed, the occupancy in [@sec:integrated_results] reflects the
+initial layout alone. Evaluating the new rule requires a fresh rollout
+and matching figures.
 
 ## Reduced brood thermal field
 
@@ -47,7 +52,7 @@ attributes in kilometers; waggle-dance foraging studies motivate this surface
 without calibrating its distribution [@couvillon2014waggle].
 These standalone summaries are not connected to the current Body/Brain
 observation channel or to recruitment-driven depletion. The integrated driver
-advances its reduced niche thermal state independently.
+advances comb occupancy and temperature independently of those summaries.
 
 ## Planned driver and forage data surfaces
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import runpy
 from pathlib import Path
 
@@ -50,6 +51,81 @@ def test_canonical_config_wins_over_obsolete_root_tree(tmp_path: Path) -> None:
     (tmp_path / "docs/manuscript/config.yaml").unlink()
     with pytest.raises(FileNotFoundError):
         load_config(tmp_path)
+
+
+def test_published_manuscript_guides_link_back_to_the_docs_tree(tmp_path: Path) -> None:
+    canonical = _canonical(tmp_path)
+    (canonical / "00_abstract.md").write_text("Abstract\n", encoding="utf-8")
+    guides = ("README.md", "AGENTS.md", "MANUSCRIPT_STATUS.md")
+    for name in guides:
+        source = PROJECT_ROOT / "docs/manuscript" / name
+        (canonical / name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+    targets = {"manuscript_development.md", "template_snapshot.md"}
+    for name in targets:
+        (tmp_path / "docs" / name).write_text("Guide\n", encoding="utf-8")
+    hydrate = runpy.run_path(str(PROJECT_ROOT / "scripts/z_generate_manuscript_variables.py"))[
+        "hydrate_manuscript"
+    ]
+    hydrate(tmp_path, {})
+    for directory in (canonical, tmp_path / "output/manuscript"):
+        for name in guides:
+            text = (directory / name).read_text(encoding="utf-8")
+            links = re.findall(r"\]\(([^)]+)\)", text)
+            paths = {(directory / link).resolve() for link in links if Path(link).name in targets}
+            assert (tmp_path / "docs/template_snapshot.md").resolve() in paths
+            if name == "README.md":
+                assert (tmp_path / "docs/manuscript_development.md").resolve() in paths
+            assert all(path.is_file() for path in paths)
+
+
+def test_archived_endpoint_is_separate_from_the_synthetic_rule(tmp_path: Path) -> None:
+    canonical = _canonical(tmp_path)
+    snapshot = canonical / "resolved"
+    snapshot.mkdir()
+    methods = "07_methods_niche.md"
+    results = "10_integrated_results.md"
+    for name in (methods, results):
+        original = PROJECT_ROOT / "docs/manuscript" / name
+        (canonical / name).write_bytes(original.read_bytes())
+        (snapshot / name).write_bytes((original.parent / "resolved" / name).read_bytes())
+    retained = {path.name: path.read_bytes() for path in snapshot.iterdir()}
+    script = PROJECT_ROOT / "scripts/z_generate_manuscript_variables.py"
+    hydrate = runpy.run_path(str(script))["hydrate_manuscript"]
+    values = json.loads(
+        (PROJECT_ROOT / "output/data/manuscript_variables.json").read_text(encoding="utf-8")
+    )
+    output = tmp_path / "output/manuscript"
+    methods_text = []
+    for endpoint in ("0.083", "0.625"):
+        hydrate(tmp_path, {**values, "FINAL_COMB_FRACTION": endpoint})
+        methods_text.append((output / methods).read_text(encoding="utf-8"))
+        result = (output / results).read_text(encoding="utf-8")
+        assert endpoint in result and "seed-only" in result.casefold()
+    assert methods_text[0] == methods_text[1]
+    assert "seed-only" in methods_text[0].casefold()
+    assert {path.name: path.read_bytes() for path in snapshot.iterdir()} == retained
+
+
+def test_stale_summary_cannot_refresh_the_standard_snapshot(tmp_path: Path) -> None:
+    canonical = _canonical(tmp_path)
+    snapshot = canonical / "resolved"
+    snapshot.mkdir()
+    section = "07_methods_niche.md"
+    (canonical / section).write_text("Occupancy {{FINAL_COMB_FRACTION}}", encoding="utf-8")
+    retained = snapshot / section
+    retained.write_text("Retained record", encoding="utf-8")
+    data = tmp_path / "output/data"
+    data.mkdir(parents=True)
+    (data / "run_summary.json").write_text('{"final_comb_fraction": 0.083}', encoding="utf-8")
+    script = tmp_path / "scripts/z_generate_manuscript_variables.py"
+    script.parent.mkdir()
+    script.write_bytes((PROJECT_ROOT / "scripts" / script.name).read_bytes())
+    entry = runpy.run_path(str(script))
+    with pytest.raises(SystemExit) as exc:
+        entry["main"](["--refresh-resolved"])
+    assert exc.value.code == 2
+    assert retained.read_bytes() == b"Retained record"
+    assert not (data / "manuscript_variables.json").exists()
 
 
 @pytest.mark.parametrize("failure", ["missing", "empty", "unknown_token"])

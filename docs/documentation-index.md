@@ -43,13 +43,9 @@ Offline evidence-typed honeybee research CLI spanning BeeBody, BeeBrain, BeeMind
 | [`flybody_integration.md`](flybody_integration.md) | repository documentation |
 | [`generated_outputs.md`](generated_outputs.md) | repository documentation |
 | [`manuscript/00_abstract.md`](manuscript/00_abstract.md) | repository documentation |
-| [`manuscript/01_introduction.md`](manuscript/01_introduction.md) | repository documentation |
 | [`manuscript/01_scholarship_and_related_work.md`](manuscript/01_scholarship_and_related_work.md) | repository documentation |
 | [`manuscript/02_claim_ledger.md`](manuscript/02_claim_ledger.md) | repository documentation |
-| [`manuscript/02_methods.md`](manuscript/02_methods.md) | repository documentation |
 | [`manuscript/03_materials_and_source_provenance.md`](manuscript/03_materials_and_source_provenance.md) | repository documentation |
-| [`manuscript/03_results.md`](manuscript/03_results.md) | repository documentation |
-| [`manuscript/04_discussion.md`](manuscript/04_discussion.md) | repository documentation |
 | [`manuscript/04_evidence_typed_architecture.md`](manuscript/04_evidence_typed_architecture.md) | repository documentation |
 | [`manuscript/05_methods_body_swarm.md`](manuscript/05_methods_body_swarm.md) | repository documentation |
 | [`manuscript/06_methods_brain_mind.md`](manuscript/06_methods_brain_mind.md) | repository documentation |

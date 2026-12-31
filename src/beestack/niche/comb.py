@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
+from scipy.ndimage import convolve
 
 from ..config import BeeStackConfig
 from .state import BROOD_CELL, COMB_WALL, EMPTY, HONEY_CELL, POLLEN_CELL, PROPOLIS, CombGrid
@@ -44,9 +45,32 @@ def deposit_wax(
     ):
         raise ValueError("cell outside comb grid")
     occ = grid.occupancy.copy()
-    if local_density < cfg.niche.wax_deposit_threshold and occ[cell] == EMPTY:
+    if local_density > cfg.niche.wax_deposit_threshold and occ[cell] == EMPTY:
         occ[cell] = COMB_WALL
     return CombGrid(occ, grid.temperature_c.copy())
+
+
+def _grow_comb(grid: CombGrid, cfg: BeeStackConfig) -> CombGrid:
+    """Attempt one wall at the most supported empty site in a comb sheet."""
+
+    occupied = grid.occupancy != EMPTY
+    if occupied.all():
+        return grid
+
+    # Count adjacent sites in the same sheet. Neither the empty target nor
+    # unseeded layers dilute the support for construction at a sheet edge.
+    stencil = np.ones((3, 3, 1), dtype=np.int8)
+    stencil[1, 1, 0] = 0
+    neighbors = convolve(occupied.astype(np.int8), stencil, mode="constant")
+    capacity = convolve(np.ones_like(neighbors), stencil, mode="constant")
+    density = np.divide(
+        neighbors, capacity, out=np.zeros_like(neighbors, dtype=float), where=capacity > 0
+    )
+    density[occupied] = -1.0
+    # Flat index order breaks ties deterministically without using random state.
+    x, y, z = np.unravel_index(np.argmax(density), density.shape)
+    cell = (int(x), int(y), int(z))
+    return deposit_wax(grid, cell, float(density[cell]), cfg)
 
 
 def assign_cell_content(grid: CombGrid, cell: tuple[int, int, int], content: int) -> CombGrid:
