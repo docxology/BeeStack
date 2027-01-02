@@ -45,7 +45,7 @@ metadata:
   license: "MIT"
   language: "en"
   manuscript_dir: "docs/manuscript"
-  geometry: "margin=0.15in"
+  geometry: "margin=0.15in,includefoot"
 
 render:
   formats:

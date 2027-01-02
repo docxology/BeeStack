@@ -17,6 +17,9 @@ sections. Failed token resolution preserves the previous output. Stale sections
 are removed only after the current sections have been resolved and written;
 this is not an atomic transaction across all output files.
 
+The development PDF uses a compact layout. The `includefoot` option in
+`metadata.geometry` reserves space for page numbers within the page.
+
 For section roles, figure-callout rules, claim tiers, and the review checklist,
 see the [manuscript development guide](../../docs/manuscript_development.md). For every number derived from code,
 configuration, or generated reports, prefer a supported template token over a
