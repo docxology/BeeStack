@@ -6,6 +6,8 @@ All notable changes to BeeStack are documented in this file.
 
 ### Fixed
 
+- Reserve space for PDF page numbers and give the BEEBOOK and bibliography
+  links descriptive labels in the development manuscript.
 - Apply the wax threshold to in-plane neighbor support before each thermal update
   and record the resulting comb occupancy in the integrated rollout.
   Distinguish the historical seed-only run from this synthetic update.

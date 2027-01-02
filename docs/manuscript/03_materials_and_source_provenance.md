@@ -81,7 +81,7 @@ downloaded under license, parsed, and audited.
 | Auburn / AIA survey [@auburn2025survey] | colony-loss survey | [official portal](https://apiaryinspectors.org/US-beekeeping-survey-24-25) | colony ledger / assimilation | survey not ingested |
 | USDA NASS honey statistics | production time series | [NASS honey portal](https://esmis.nal.usda.gov/publication/honey) | colony ledger | no parser |
 | EPA hive-matrix residues [@epa2024hivematrices] | pesticide concentrations | DOI `10.23719/1523343` | BeeNiche drivers | not registered |
-| COLOSS BEEBOOK [@colossbeebook] | standard methods manual | [coloss.org/beebook](https://coloss.org/activities/beebook/) | methods / validation | not mapped chapter-wise |
+| COLOSS BEEBOOK [@colossbeebook] | standard methods manual | [BEEBOOK methods](https://coloss.org/activities/beebook/) | methods / validation | not mapped chapter-wise |
 
 [@fig:scholarship_evidence_matrix] maps directly verified scholarship anchors
 from `output/llm/source_refresh_ledger.json`; the external registry records

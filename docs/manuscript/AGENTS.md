@@ -47,6 +47,8 @@
   records its Pandoc/XeLaTeX commands and working directories. Use the local renderer
   for release sealing and the [pinned snapshot guide](../../docs/template_snapshot.md)
   for independent format verification.
+- Check page numbers against the PDF page bounds after layout changes. Keep
+  the footer inside the page when using compact margins.
 - Link guides outside this directory through `../../docs/` so the same
   links resolve in the source tree and the hydrated manuscript.
 - After edits, run `scripts/z_generate_manuscript_variables.py` and check that
